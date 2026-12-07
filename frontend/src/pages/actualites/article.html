@@ -1,0 +1,57 @@
+<!--
+  ARTICLE (détail d'une actualité)
+  Données : a (title, excerpt, content, category, cover_src, cover_alt, cover_credit, author, publish_at, related),
+            minutes (temps de lecture), crumbs, share (liens de partage)
+-->
+<article>
+  <header class="bg-clair">
+    <div class="container-site max-w-4xl pb-10 pt-10">
+      {{> breadcrumbs}}
+      {{#a.category}}<p class="eyebrow mt-8">{{name}}</p>{{/a.category}}
+      <h1 class="mt-3 font-serif text-3xl font-semibold leading-tight text-nuit md:text-[2.75rem] md:leading-[1.15]">{{a.title}}</h1>
+      {{#a.excerpt}}<p class="mt-5 text-lg leading-relaxed text-slate-600 md:text-xl">{{a.excerpt}}</p>{{/a.excerpt}}
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">
+        <span class="font-medium text-nuit">{{a.author}}</span>
+        <time datetime="{{a.publish_at}}" class="flex items-center gap-1.5">{{#ic}}CalendarDays{{/ic}} {{#fmt_date}}{{a.publish_at}}{{/fmt_date}}</time>
+        <span class="flex items-center gap-1.5">{{#ic}}Clock{{/ic}} {{minutes}} min de lecture</span>
+      </div>
+    </div>
+  </header>
+
+  {{#a.cover_src}}
+  <figure class="container-site max-w-5xl">
+    {{#img}}{{a.cover_src}}|{{a.cover_alt}}|aspect-[16/9] w-full rounded-xl|1800|eager{{/img}}
+    <figcaption class="mt-2 text-xs text-slate-500">{{a.cover_alt}}{{#a.cover_credit}} — {{a.cover_credit}}{{/a.cover_credit}}</figcaption>
+  </figure>
+  {{/a.cover_src}}
+
+  <div class="container-site max-w-3xl py-12">
+    <div class="rich text-[17px] md:text-lg">{{{a.content}}}</div>
+
+    <div class="mt-12 flex flex-col gap-6 border-y border-slate-200 py-6 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Partage sur les réseaux sociaux -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-1 text-sm font-semibold text-nuit">Partager</span>
+        {{#share}}
+        <a href="{{href}}" target="_blank" rel="noopener noreferrer" aria-label="Partager sur {{label}}"
+           class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-nuit transition hover:border-royal hover:bg-royal hover:text-white">
+          {{#brand}}{{#social}}{{brand}}{{/social}}{{/brand}}{{^brand}}{{#ic}}MessageCircle{{/ic}}{{/brand}}
+        </a>
+        {{/share}}
+        <button type="button" id="copy-link" class="flex h-9 items-center gap-1.5 rounded-full border border-slate-200 px-3 text-xs font-semibold text-nuit hover:border-royal hover:text-royal">
+          {{#ic}}Link2{{/ic}} <span>Copier</span>
+        </button>
+      </div>
+      <a href="/actualites" class="inline-flex items-center gap-2 text-sm font-semibold text-royal">{{#ic}}ArrowLeft{{/ic}} Retour aux actualités</a>
+    </div>
+  </div>
+</article>
+
+{{#related.length}}
+<section class="bg-clair py-16">
+  <div class="container-site">
+    <h2 class="h-section text-2xl sm:text-3xl">À lire également</h2>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{{#related}}{{> article-card}}{{/related}}</div>
+  </div>
+</section>
+{{/related.length}}

@@ -1,0 +1,12 @@
+<!-- Formulaire d'un indicateur clé. Données : r (value, label, description, source, order, is_published) -->
+<form class="space-y-4" novalidate>
+  <div class="grid grid-cols-2 gap-4">
+    <div><label class="label" for="f-value">Valeur <span class="text-brique">*</span></label><input class="field" id="f-value" name="value" required value="{{r.value}}"><p class="mt-1 text-xs text-slate-500">Ex. : 20 %, 2019, 1 250</p></div>
+    <div><label class="label" for="f-order">Ordre</label><input type="number" class="field" id="f-order" name="order" value="{{r.order}}"></div>
+  </div>
+  <div><label class="label" for="f-label">Libellé <span class="text-brique">*</span></label><input class="field" id="f-label" name="label" required value="{{r.label}}"></div>
+  <div><label class="label" for="f-description">Description</label><input class="field" id="f-description" name="description" value="{{r.description}}"></div>
+  <div><label class="label" for="f-source">Source <span class="text-brique">*</span></label><input class="field" id="f-source" name="source" required value="{{r.source}}"></div>
+  <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published" {{#r.is_published}}checked{{/r.is_published}} class="rounded text-royal"> Chiffre validé — afficher sur le site</label>
+  <button class="btn-primary">Enregistrer</button>
+</form>

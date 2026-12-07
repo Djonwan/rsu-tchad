@@ -1,0 +1,20 @@
+<!-- GALERIE : liste des albums. Données : header, actions, albums (id, title, thumb, count, date, is_published), emptyTitle -->
+{{> admin-header}}
+{{#albums.length}}
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  {{#albums}}
+  <a href="/administration/galerie/{{id}}" class="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:shadow-card">
+    {{#thumb}}<img src="{{thumb}}" alt="" class="aspect-video w-full object-cover">{{/thumb}}
+    {{^thumb}}<div class="aspect-video bg-slate-100"></div>{{/thumb}}
+    <div class="p-4">
+      <div class="flex items-start justify-between gap-2">
+        <h2 class="font-semibold text-nuit">{{title}}</h2>
+        {{#is_published}}<span class="badge badge-published">Publié</span>{{/is_published}}{{^is_published}}<span class="badge badge-draft">Masqué</span>{{/is_published}}
+      </div>
+      <p class="mt-1 text-xs text-slate-500">{{count}} média(s){{#date}} · {{#fmt_short}}{{date}}{{/fmt_short}}{{/date}}</p>
+    </div>
+  </a>
+  {{/albums}}
+</div>
+{{/albums.length}}
+{{^albums.length}}{{> empty}}{{/albums.length}}

@@ -1,0 +1,100 @@
+<!-- En-tête du site public. Données : s (paramètres du site), nav (menu), mobileNav, logoRsu, logoInseed -->
+<a href="#contenu"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-soleil focus:px-4 focus:py-2 focus:text-nuit">Aller
+  au contenu</a>
+<!-- <div class="flag-stripe h-1" aria-hidden="true"></div> -->
+
+<!-- Bandeau institutionnel -->
+<!-- <div class="hidden bg-nuit-900 text-[13px] text-white/80 md:block">
+  <div class="container-site flex h-10 items-center justify-between">
+    <p class="tracking-wide"><span class="font-semibold text-white">INSEED</span><span
+        class="mx-2 text-white/30">|</span>Registre – Social – Unifié</p>
+    <div class="flex items-center gap-5">
+      {{#s.toll_free}}<a href="tel:{{s.toll_free}}" class="flex items-center gap-1.5 hover:text-soleil">{{#ic}}Phone
+        h-3.5 w-3.5{{/ic}} Numéro vert : <strong class="text-white">{{s.toll_free}}</strong></a>{{/s.toll_free}}
+      {{#s.email}}<a href="mailto:{{s.email}}" class="flex items-center gap-1.5 hover:text-soleil">{{#ic}}Mail h-3.5
+        w-3.5{{/ic}} {{s.email}}</a>{{/s.email}}
+      <div class="flex items-center gap-3 border-l border-white/15 pl-5">
+        {{#s.facebook}}<a href="{{s.facebook}}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+          class="hover:text-soleil">{{#social}}facebook{{/social}}</a>{{/s.facebook}}
+        {{#s.linkedin}}<a href="{{s.linkedin}}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          class="hover:text-soleil">{{#social}}linkedin{{/social}}</a>{{/s.linkedin}}
+        {{#s.youtube}}<a href="{{s.youtube}}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+          class="hover:text-soleil">{{#social}}youtube{{/social}}</a>{{/s.youtube}}
+        <a href="/actualites?focus=search" aria-label="Rechercher une actualité"
+          class="hover:text-soleil">{{#ic}}Search{{/ic}}</a>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- Barre principale -->
+<header id="site-header"
+  class="sticky top-0 z-50 border-b border-transparent bg-white/95 backdrop-blur transition-shadow">
+  <div class="container-site flex h-20 items-center justify-between gap-6">
+    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Registre Social Unifié du Tchad — accueil">
+      <img src="{{logoRsu}}" alt="Logo RSU" class="h-11 w-auto" width="125" height="44">
+      <!-- <span class="hidden h-10 w-px bg-slate-200 sm:block" aria-hidden="true"></span>
+      <img src="{{logoInseed}}" alt="Logo INSEED" class="hidden h-10 w-auto sm:block" width="57" height="40">
+      <span class="hidden leading-tight xl:block">
+        <span class="block font-serif text-[15px] font-semibold text-nuit">Registre Social Unifié</span>
+        <span class="block text-[11px] uppercase tracking-wider text-slate-500">INSEED · Tchad</span>
+      </span> -->
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
+      {{#nav}}
+      {{#children.length}}
+      <div class="group relative" data-nav="{{paths}}">
+        <button
+          class="nav-top flex items-center gap-1 rounded-md px-3 py-2 text-[14.5px] font-medium text-nuit hover:text-royal"
+          aria-haspopup="true">
+          {{label}} {{#ic}}ChevronDown h-4 w-4 transition group-hover:rotate-180{{/ic}}
+        </button>
+        <div
+          class="invisible absolute left-0 top-full w-80 translate-y-1 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+          <div class="card overflow-hidden p-2">
+            {{#children}}
+            <a href="{{to}}" class="block rounded-lg px-4 py-3 hover:bg-clair">
+              <span class="block text-sm font-semibold text-nuit">{{label}}</span>
+              <span class="block text-xs text-slate-500">{{desc}}</span>
+            </a>
+            {{/children}}
+          </div>
+        </div>
+      </div>
+      {{/children.length}}
+      {{^children.length}}
+      <a href="{{to}}" data-nav="{{to}}"
+        class="nav-top relative rounded-md px-3 py-2 text-[14.5px] font-medium text-nuit after:absolute after:inset-x-3 after:-bottom-[1px] after:h-0.5 after:scale-x-0 after:bg-soleil after:transition hover:text-royal">{{label}}</a>
+      {{/children.length}}
+      {{/nav}}
+      <a href="/contact" class="btn-primary ml-3">Contact</a>
+    </nav>
+
+    <button id="menu-open" class="rounded-md p-2 text-nuit lg:hidden" aria-label="Ouvrir le menu"
+      aria-expanded="false">{{#ic}}Menu h-6 w-6{{/ic}}</button>
+  </div>
+</header>
+
+<!-- Menu mobile -->
+<div id="mobile-menu" class="pointer-events-none fixed inset-0 z-[60] lg:hidden" aria-hidden="true">
+  <div data-close class="absolute inset-0 bg-nuit-900/60 opacity-0 transition-opacity"></div>
+  <div
+    class="panel-mobile absolute right-0 top-0 flex h-full w-[86%] max-w-sm translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300"
+    role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="flex items-center justify-between border-b px-5 py-4">
+      <img src="{{logoRsu}}" alt="RSU" class="h-9">
+      <button data-close class="rounded-md p-2" aria-label="Fermer le menu">{{#ic}}X h-6 w-6{{/ic}}</button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4" aria-label="Navigation mobile">
+      {{#mobileNav}}<a href="{{to}}" data-nav="{{to}}"
+        class="mobile-link block rounded-lg px-4 py-3 text-base font-medium text-nuit">{{label}}</a>{{/mobileNav}}
+      <a href="/contact" class="btn-primary mt-4 w-full">Nous contacter</a>
+    </nav>
+    <div class="border-t bg-clair px-5 py-4 text-sm text-slate-600">
+      {{#s.toll_free}}<p>Numéro vert : <strong class="text-nuit">{{s.toll_free}}</strong></p>{{/s.toll_free}}
+      {{#s.email}}<p>{{s.email}}</p>{{/s.email}}
+    </div>
+  </div>
+</div>

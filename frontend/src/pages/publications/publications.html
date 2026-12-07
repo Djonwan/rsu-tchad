@@ -1,0 +1,48 @@
+<!--
+  PUBLICATIONS ET DOCUMENTATION
+  Données : page, crumbs, q, kinds (catégories : label, href, current), items (documents), pager
+-->
+{{> page-hero}}
+<section class="py-14">
+  <div class="container-site grid gap-10 lg:grid-cols-[260px_1fr]">
+    <aside>
+      <form id="doc-search" class="relative" role="search">
+        <label for="doc-q" class="sr-only">Rechercher un document</label>
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">{{#ic}}Search{{/ic}}</span>
+        <input id="doc-q" name="q" value="{{q}}" placeholder="Rechercher…" class="field pl-9">
+      </form>
+      <nav class="mt-6" aria-label="Catégories de documents">
+        <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">Catégories</p>
+        <ul class="space-y-1">
+          {{#kinds}}
+          <li><a href="{{href}}" data-keep-scroll {{#current}}aria-current="true"{{/current}}
+                 class="block w-full rounded-md px-3 py-2 text-left text-sm {{#current}}bg-nuit font-semibold text-white{{/current}}{{^current}}text-nuit hover:bg-clair{{/current}}">{{label}}</a></li>
+          {{/kinds}}
+        </ul>
+      </nav>
+    </aside>
+
+    <div>
+      {{#items.length}}
+      <ul class="space-y-4">
+        {{#items}}
+        <li id="{{slug}}" class="reveal card flex flex-col gap-5 p-5 sm:flex-row sm:items-center md:p-6" style="transition-delay:{{delay}}ms">
+          <div class="flex h-20 w-16 shrink-0 flex-col items-center justify-center rounded-md border border-slate-200 bg-clair">
+            {{#ic}}FileText h-7 w-7 text-brique{{/ic}}<span class="mt-1 text-[10px] font-bold text-slate-500">PDF</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold uppercase tracking-wide text-royal">{{category_label}}</p>
+            <h2 class="mt-1 font-serif text-lg font-semibold leading-snug text-nuit">{{title}}</h2>
+            {{#description}}<p class="mt-1.5 line-clamp-2 text-sm text-slate-600">{{description}}</p>{{/description}}
+            <p class="mt-2 text-xs text-slate-500">{{#fmt_date}}{{date}}{{/fmt_date}}{{#file_size}} · {{#fmt_size}}{{file_size}}{{/fmt_size}}{{/file_size}}{{#pages}} · {{pages}} pages{{/pages}}</p>
+          </div>
+          {{#download_url}}<a href="{{download_url}}" class="btn-primary shrink-0" download>{{#ic}}Download{{/ic}} Télécharger</a>{{/download_url}}
+        </li>
+        {{/items}}
+      </ul>
+      {{/items.length}}
+      {{^items.length}}{{> empty}}{{/items.length}}
+      {{> pagination}}
+    </div>
+  </div>
+</section>

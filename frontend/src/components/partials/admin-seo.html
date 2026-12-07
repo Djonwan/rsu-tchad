@@ -1,0 +1,14 @@
+<!-- Panneau « Référencement (SEO) ». Données : it (seo_title, seo_description) -->
+<section class="panel">
+  <h2 class="panel-title">Référencement (SEO)</h2>
+  <div class="panel-body space-y-3">
+    <div>
+      <div class="flex justify-between"><label class="label" for="seo_title">Titre SEO</label><span class="text-xs text-slate-400" data-counter="seo_title" data-max="70"></span></div>
+      <input class="field" id="seo_title" name="seo_title" value="{{it.seo_title}}" maxlength="70" placeholder="Par défaut : le titre">
+    </div>
+    <div>
+      <div class="flex justify-between"><label class="label" for="seo_description">Description SEO</label><span class="text-xs text-slate-400" data-counter="seo_description" data-max="170"></span></div>
+      <textarea class="field" id="seo_description" name="seo_description" rows="3" maxlength="170" placeholder="Résumé affiché par les moteurs de recherche">{{it.seo_description}}</textarea>
+    </div>
+  </div>
+</section>

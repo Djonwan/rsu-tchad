@@ -1,0 +1,24 @@
+<!--
+  Panneau « Publication » des contenus éditoriaux (actualités, activités, publications).
+  Données : status (statusKey, statusText), publishAt, isEditor, isNew, isPublished, canSubmit
+-->
+<section class="panel">
+  <h2 class="panel-title">Publication</h2>
+  <div class="panel-body space-y-4 text-sm">
+    {{^isNew}}<div class="flex items-center justify-between"><span class="text-slate-500">Statut</span>{{#status}}{{> admin-status}}{{/status}}</div>{{/isNew}}
+    {{#isEditor}}
+    <div>
+      <label class="label" for="publish-at">Date de publication</label>
+      <input type="datetime-local" class="field" id="publish-at" value="{{publishAt}}">
+      <p class="mt-1 text-xs text-slate-500">Laissez vide pour publier immédiatement ; une date future programme la publication.</p>
+    </div>
+    {{/isEditor}}
+    <button type="button" data-act="save" class="btn-outline w-full">{{#isPublished}}Enregistrer les modifications{{/isPublished}}{{^isPublished}}Enregistrer le brouillon{{/isPublished}}</button>
+    {{#canSubmit}}<button type="button" data-act="submit" class="btn w-full border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100">{{#ic}}Send{{/ic}} Soumettre à validation</button>{{/canSubmit}}
+    {{#isEditor}}
+    <button type="button" data-act="publish" class="btn-primary w-full">{{#ic}}Upload{{/ic}} <span>{{#isPublished}}Mettre à jour la publication{{/isPublished}}{{^isPublished}}Publier{{/isPublished}}</span></button>
+    {{#isPublished}}<button type="button" data-act="unpublish" class="btn w-full border border-slate-300 text-slate-700 hover:bg-slate-50">{{#ic}}Undo2{{/ic}} Dépublier</button>{{/isPublished}}
+    {{^isNew}}<button type="button" data-act="delete" class="flex w-full items-center justify-center gap-2 pt-2 text-xs font-medium text-brique hover:underline">{{#ic}}Trash2 h-3.5 w-3.5{{/ic}} Supprimer</button>{{/isNew}}
+    {{/isEditor}}
+  </div>
+</section>

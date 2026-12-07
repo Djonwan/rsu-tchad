@@ -1,0 +1,6 @@
+<!-- État vide. Données : emptyTitle, emptyText -->
+<div class="flex flex-col items-center rounded-xl border border-dashed border-slate-300 bg-clair px-6 py-16 text-center">
+  {{#ic}}Inbox h-10 w-10 text-slate-400{{/ic}}
+  <p class="mt-4 font-semibold text-nuit">{{emptyTitle}}{{^emptyTitle}}Aucun contenu pour le moment{{/emptyTitle}}</p>
+  {{#emptyText}}<p class="mt-1 max-w-md text-sm text-slate-500">{{emptyText}}</p>{{/emptyText}}
+</div>

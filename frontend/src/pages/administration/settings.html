@@ -1,0 +1,56 @@
+<!-- PARAMÈTRES DU SITE. Données : s (paramètres), msg (éditeur riche du message), photo (sélecteur d'image) -->
+<form id="ed" novalidate>
+  <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-nuit">Paramètres du site</h1>
+      <p class="mt-1 text-sm text-slate-500">Coordonnées institutionnelles validées, réseaux sociaux et message officiel</p>
+    </div>
+    <button id="save" class="btn-primary">Enregistrer</button>
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-2">
+    <section class="panel">
+      <h2 class="panel-title">Coordonnées</h2>
+      <div class="panel-body grid gap-4 md:grid-cols-2">
+        <div class="md:col-span-2"><label class="label" for="address">Adresse</label><input class="field" id="address" name="address" value="{{s.address}}"></div>
+        <div><label class="label" for="po_box">Boîte postale</label><input class="field" id="po_box" name="po_box" value="{{s.po_box}}"></div>
+        <div><label class="label" for="email">Adresse électronique officielle</label><input type="email" class="field" id="email" name="email" value="{{s.email}}"></div>
+        <div><label class="label" for="toll_free">Numéro vert</label><input class="field" id="toll_free" name="toll_free" value="{{s.toll_free}}"></div>
+        <div><label class="label" for="phone">Téléphone</label><input class="field" id="phone" name="phone" value="{{s.phone}}"></div>
+        <div class="md:col-span-2"><label class="label" for="opening_hours">Horaires d'ouverture</label><input class="field" id="opening_hours" name="opening_hours" value="{{s.opening_hours}}"></div>
+        <div><label class="label" for="latitude">Latitude (carte)</label><input class="field" id="latitude" name="latitude" value="{{s.latitude}}"></div>
+        <div><label class="label" for="longitude">Longitude (carte)</label><input class="field" id="longitude" name="longitude" value="{{s.longitude}}"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Réseaux sociaux et liens</h2>
+      <div class="panel-body space-y-4">
+        <div><label class="label" for="facebook">Facebook</label><input type="url" class="field" id="facebook" name="facebook" value="{{s.facebook}}" placeholder="https://facebook.com/…"></div>
+        <div><label class="label" for="x_twitter">X (Twitter)</label><input type="url" class="field" id="x_twitter" name="x_twitter" value="{{s.x_twitter}}"></div>
+        <div><label class="label" for="linkedin">LinkedIn</label><input type="url" class="field" id="linkedin" name="linkedin" value="{{s.linkedin}}"></div>
+        <div><label class="label" for="youtube">YouTube</label><input type="url" class="field" id="youtube" name="youtube" value="{{s.youtube}}"></div>
+        <div><label class="label" for="inseed_website">Site de l'INSEED</label><input type="url" class="field" id="inseed_website" name="inseed_website" value="{{s.inseed_website}}"></div>
+        <div>
+          <label class="label" for="announcement">Bandeau d'annonce</label>
+          <input class="field" id="announcement" name="announcement" maxlength="200" value="{{s.announcement}}">
+          <p class="mt-1 text-xs text-slate-500">Message court affiché en haut de toutes les pages. Laissez vide pour le masquer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel xl:col-span-2">
+      <h2 class="panel-title">Message institutionnel (page d'accueil)</h2>
+      <div class="panel-body grid gap-6 md:grid-cols-[1fr_260px]">
+        <div class="space-y-4">
+          <div class="grid gap-4 md:grid-cols-2">
+            <div><label class="label" for="message_author">Auteur</label><input class="field" id="message_author" name="message_author" value="{{s.message_author}}"></div>
+            <div><label class="label" for="message_role">Fonction</label><input class="field" id="message_role" name="message_role" value="{{s.message_role}}"></div>
+          </div>
+          <div><p class="label">Message</p>{{#msg}}{{> admin-richtext}}{{/msg}}</div>
+        </div>
+        {{#photo}}{{> admin-image}}{{/photo}}
+      </div>
+    </section>
+  </div>
+</form>

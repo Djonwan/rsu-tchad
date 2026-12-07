@@ -1,0 +1,28 @@
+<!--
+  MÉDIATHÈQUE (liste des albums)
+  Données : page, crumbs, albums (title, slug, cover_src, count, plural, date)
+-->
+{{> page-hero}}
+<section class="py-16">
+  <div class="container-site">
+    {{#albums.length}}
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {{#albums}}
+      <div class="reveal" style="transition-delay:{{delay}}ms">
+        <a href="/galerie/{{slug}}" class="group relative block overflow-hidden rounded-xl">
+          {{#img}}{{cover_src}}|{{title}}|aspect-[4/3] w-full transition duration-700 group-hover:scale-105|900{{/img}}
+          <div class="absolute inset-0 bg-gradient-to-t from-nuit-900/90 via-nuit-900/20 to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <p class="flex items-center gap-2 text-xs font-medium text-white/75">
+              {{#ic}}Images h-3.5 w-3.5{{/ic}} {{count}} média{{#plural}}s{{/plural}}{{#date}} · {{#fmt_date}}{{date}}{{/fmt_date}}{{/date}}
+            </p>
+            <h2 class="mt-1 font-serif text-xl font-semibold">{{title}}</h2>
+          </div>
+        </a>
+      </div>
+      {{/albums}}
+    </div>
+    {{/albums.length}}
+    {{^albums.length}}{{> empty}}{{/albums.length}}
+  </div>
+</section>

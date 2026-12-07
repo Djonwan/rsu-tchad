@@ -1,0 +1,8 @@
+<!-- Filtres en pastilles. Données : chips = [{label, href, current, count}] (préparé par chipsVM) -->
+<div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Filtres">
+  {{#chips}}
+  <a href="{{href}}" data-keep-scroll class="chip" {{#current}}aria-current="true"{{/current}}>
+    {{label}}{{#count}}<span class="ml-1.5 opacity-60">{{count}}</span>{{/count}}
+  </a>
+  {{/chips}}
+</div>

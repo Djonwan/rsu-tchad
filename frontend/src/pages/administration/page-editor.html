@@ -1,0 +1,100 @@
+<!--
+  ÉDITION D'UNE PAGE INSTITUTIONNELLE
+  Données : header, actions, p (page), showContent, content (éditeur riche), hero (image),
+            sections = blocs de la page, chacun d'un type :
+              isShort  → champ texte          (name, label, value, rows)
+              isRich   → éditeur riche         (rt)
+              isList   → liste de textes       (items: [{value}])
+              isObjList→ liste d'éléments      (items: [{fields: [{key, label, value, isText}]}], blank)
+-->
+<a href="/administration/pages" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-nuit">{{#ic}}ArrowLeft{{/ic}} Pages</a>
+{{> admin-header}}
+
+<form id="ed" novalidate class="grid gap-6 xl:grid-cols-[1fr_340px]">
+  <div class="space-y-6">
+    <section class="panel">
+      <h2 class="panel-title">Bannière et texte principal</h2>
+      <div class="panel-body space-y-4">
+        <div><label class="label" for="title">Titre</label><input class="field" id="title" name="title" value="{{p.title}}"></div>
+        <div><label class="label" for="subtitle">Sous-titre / accroche</label><textarea class="field" id="subtitle" name="subtitle" rows="2">{{p.subtitle}}</textarea></div>
+        {{#showContent}}<div><p class="label">Texte principal</p>{{#content}}{{> admin-richtext}}{{/content}}</div>{{/showContent}}
+      </div>
+    </section>
+
+    {{#sections.length}}
+    <section class="panel">
+      <h2 class="panel-title">Blocs de contenu</h2>
+      <div class="panel-body space-y-5">
+        {{#sections}}
+          {{#isShort}}
+          <div data-section="{{name}}" data-type="short"><label class="label">{{label}}</label><textarea class="field" rows="{{rows}}">{{value}}</textarea></div>
+          {{/isShort}}
+
+          {{#isRich}}
+          <div data-section="{{name}}" data-type="rich"><p class="label">{{label}}</p>{{> admin-richtext}}</div>
+          {{/isRich}}
+
+          {{#isList}}
+          <fieldset class="rounded-lg border border-slate-200 p-4" data-section="{{name}}" data-type="list">
+            <legend class="px-1 text-sm font-semibold text-nuit">{{label}}</legend>
+            <div class="rows space-y-3">
+              {{#items}}
+              <div class="row flex gap-2">
+                <textarea class="field flex-1" rows="2" data-k="">{{value}}</textarea>
+                <button type="button" data-rm class="self-start p-2 text-slate-400 hover:text-brique" aria-label="Retirer">{{#ic}}Trash2{{/ic}}</button>
+              </div>
+              {{/items}}
+            </div>
+            <template class="blank"><div class="row flex gap-2"><textarea class="field flex-1" rows="2" data-k=""></textarea><button type="button" data-rm class="self-start p-2 text-slate-400 hover:text-brique" aria-label="Retirer">{{#ic}}Trash2{{/ic}}</button></div></template>
+            <button type="button" data-add class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-royal">{{#ic}}Plus{{/ic}} Ajouter</button>
+          </fieldset>
+          {{/isList}}
+
+          {{#isObjList}}
+          <fieldset class="rounded-lg border border-slate-200 p-4" data-section="{{name}}" data-type="objects">
+            <legend class="px-1 text-sm font-semibold text-nuit">{{label}}</legend>
+            <div class="rows space-y-3">
+              {{#items}}
+              <div class="row flex gap-2">
+                <div class="flex-1 space-y-2">
+                  {{#fields}}
+                    {{#isText}}<textarea class="field" rows="2" data-k="{{key}}" placeholder="{{label}}">{{value}}</textarea>{{/isText}}
+                    {{^isText}}<input class="field font-medium" data-k="{{key}}" placeholder="{{label}}" value="{{value}}">{{/isText}}
+                  {{/fields}}
+                </div>
+                <button type="button" data-rm class="self-start p-2 text-slate-400 hover:text-brique" aria-label="Retirer">{{#ic}}Trash2{{/ic}}</button>
+              </div>
+              {{/items}}
+            </div>
+            <template class="blank">
+              <div class="row flex gap-2">
+                <div class="flex-1 space-y-2">
+                  {{#blank}}
+                    {{#isText}}<textarea class="field" rows="2" data-k="{{key}}" placeholder="{{label}}"></textarea>{{/isText}}
+                    {{^isText}}<input class="field font-medium" data-k="{{key}}" placeholder="{{label}}">{{/isText}}
+                  {{/blank}}
+                </div>
+                <button type="button" data-rm class="self-start p-2 text-slate-400 hover:text-brique" aria-label="Retirer">{{#ic}}Trash2{{/ic}}</button>
+              </div>
+            </template>
+            <button type="button" data-add class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-royal">{{#ic}}Plus{{/ic}} Ajouter</button>
+          </fieldset>
+          {{/isObjList}}
+        {{/sections}}
+      </div>
+    </section>
+    {{/sections.length}}
+  </div>
+
+  <div class="space-y-6">
+    <section class="panel"><h2 class="panel-title">Image de bannière</h2><div class="panel-body">{{#hero}}{{> admin-image}}{{/hero}}</div></section>
+    <section class="panel">
+      <h2 class="panel-title">Référencement</h2>
+      <div class="panel-body space-y-3">
+        <div><label class="label" for="seo_title">Titre SEO</label><input class="field" id="seo_title" name="seo_title" maxlength="70" value="{{p.seo_title}}"></div>
+        <div><label class="label" for="seo_description">Description SEO</label><textarea class="field" id="seo_description" name="seo_description" rows="3" maxlength="170">{{p.seo_description}}</textarea></div>
+      </div>
+    </section>
+  </div>
+</form>
+

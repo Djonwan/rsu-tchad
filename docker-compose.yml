@@ -1,0 +1,55 @@
+# Portail institutionnel du RSU Tchad — déploiement Docker Compose
+# Démarrage : cp .env.example .env  (puis éditer)  &&  docker compose up -d --build
+name: rsu-tchad
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
+      interval: 10s
+      retries: 5
+
+  backend:
+    image: rsu-tchad/backend:1.0
+    build: { context: ., dockerfile: deployment/docker/backend.Dockerfile }
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MEDIA_ROOT: /app/media
+    volumes:
+      - media:/app/media
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    image: rsu-tchad/frontend:1.0
+    build: { context: ., dockerfile: deployment/docker/frontend.Dockerfile }
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - media:/var/www/media:ro
+      - certbot-www:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
+    depends_on: [ backend ]
+
+  certbot:
+    image: certbot/certbot
+    profiles: [ "https" ]
+    volumes:
+      - certbot-www:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
+
+volumes:
+  pgdata:
+  media:
+  certbot-www:
+  letsencrypt:

@@ -1,0 +1,5 @@
+<!-- Notification. Données : ok (succès ou erreur), text -->
+<div class="flex items-start gap-3 rounded-lg border bg-white p-4 text-sm shadow-xl {{#ok}}border-green-200{{/ok}}{{^ok}}border-red-200{{/ok}}">
+  {{#ok}}{{#ic}}CheckCircle2 h-5 w-5 shrink-0 text-green-600{{/ic}}{{/ok}}{{^ok}}{{#ic}}XCircle h-5 w-5 shrink-0 text-red-600{{/ic}}{{/ok}}
+  <p class="flex-1 text-slate-700">{{text}}</p>
+</div>

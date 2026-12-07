@@ -1,0 +1,48 @@
+<!--
+  Gabarit général de l'administration : barre latérale, en-tête, zone de contenu, notifications.
+  Données : groups (menu filtré selon le rôle), user (nom, rôle, initiales), logoRsu
+-->
+<div id="admin-shell" class="min-h-screen bg-clair lg:pl-64">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col bg-nuit-900 transition-transform lg:translate-x-0">
+    <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
+      <a href="/administration" class="flex items-center gap-2">
+        <span class="rounded bg-white p-1"><img src="{{logoRsu}}" alt="RSU" class="h-7"></span>
+        <span class="text-sm font-semibold text-white">Back-office</span>
+      </a>
+      <button data-side-close class="text-white lg:hidden" aria-label="Fermer">{{#ic}}X h-5 w-5{{/ic}}</button>
+    </div>
+    <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Administration">
+      {{#groups}}
+      <div>
+        {{#title}}<p class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-white/40">{{title}}</p>{{/title}}
+        {{#items}}
+        <a href="{{to}}" data-side="{{to}}" class="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white">{{#ic}}{{icon}}{{/ic}} {{label}}</a>
+        {{/items}}
+      </div>
+      {{/groups}}
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <a href="/" target="_blank" rel="noopener" class="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-white/70 hover:text-white">{{#ic}}ExternalLink{{/ic}} Voir le site public</a>
+    </div>
+  </aside>
+  <div id="side-overlay" data-side-close class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden"></div>
+
+  <header class="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-8">
+    <button data-side-open class="lg:hidden" aria-label="Menu">{{#ic}}Menu h-6 w-6 text-nuit{{/ic}}</button>
+    <div class="hidden text-sm text-slate-500 lg:block">Portail institutionnel du Registre Social Unifié</div>
+    <div class="flex items-center gap-4">
+      <a href="/administration/profil" class="flex items-center gap-3 text-right">
+        <span class="hidden sm:block">
+          <span class="block text-sm font-semibold text-nuit">{{user.name}}</span>
+          <span class="block text-xs text-slate-500">{{user.role_label}}</span>
+        </span>
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-royal text-sm font-semibold text-white">{{user.initials}}</span>
+      </a>
+      <a href="/administration/profil" class="text-slate-500 hover:text-nuit" title="Mot de passe">{{#ic}}KeyRound h-5 w-5{{/ic}}</a>
+      <button id="logout" class="text-slate-500 hover:text-brique" title="Se déconnecter" aria-label="Se déconnecter">{{#ic}}LogOut h-5 w-5{{/ic}}</button>
+    </div>
+  </header>
+
+  <main id="admin-main" class="p-4 md:p-8"></main>
+</div>
+<div id="toasts" class="fixed bottom-5 right-5 z-[100] flex w-96 max-w-[calc(100vw-2.5rem)] flex-col gap-2" aria-live="polite"></div>

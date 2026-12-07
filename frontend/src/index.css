@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-encre font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-soleil ring-offset-2 ring-offset-white;
+  }
+
+  ::selection {
+    @apply bg-soleil/60 text-nuit;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-royal text-white hover:bg-royal-700;
+  }
+
+  .btn-sun {
+    @apply btn bg-soleil text-nuit hover:bg-soleil-600;
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/40 text-white hover:bg-white/10;
+  }
+
+  .btn-outline {
+    @apply btn border border-nuit/15 bg-white text-nuit hover:border-royal hover:text-royal;
+  }
+
+  .btn-danger {
+    @apply btn bg-brique text-white hover:bg-red-800;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-royal;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-[2px] w-6 bg-soleil;
+  }
+
+  .h-section {
+    @apply font-serif text-3xl font-semibold leading-tight text-nuit sm:text-4xl;
+  }
+
+  .card {
+    @apply rounded-xl border border-nuit/[0.07] bg-white shadow-card;
+  }
+
+  .link-underline {
+    @apply underline decoration-soleil decoration-2 underline-offset-4 hover:text-royal;
+  }
+
+  .field {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-encre placeholder:text-slate-400 focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/20;
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+
+  .rich {
+    @apply prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-nuit prose-a:text-royal prose-blockquote:border-l-soleil prose-blockquote:font-serif prose-blockquote:text-nuit prose-img:rounded-lg prose-strong:text-nuit;
+  }
+}
+
+/* Apparition discrète au défilement */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.flag-stripe {
+  background: linear-gradient(90deg, #002664 0 33.33%, #FECB00 33.33% 66.66%, #C60C30 66.66% 100%);
+}
+
+.hero-shade {
+  background: linear-gradient(90deg, rgba(6, 40, 67, .92) 0%, rgba(10, 61, 98, .78) 42%, rgba(10, 61, 98, .25) 75%, rgba(10, 61, 98, .1) 100%);
+}
+
+.pattern-dots {
+  background-image: radial-gradient(rgba(20, 89, 168, .12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Éditeur TipTap */
+.ProseMirror {
+  min-height: 260px;
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Composants du back-office (raccourcis utilisés dans les gabarits .html) */
+@layer components {
+  .panel {
+    @apply rounded-xl border border-slate-200 bg-white;
+  }
+
+  .panel-title {
+    @apply flex items-center justify-between border-b border-slate-100 px-5 py-3.5 text-sm font-semibold text-nuit;
+  }
+
+  .panel-body {
+    @apply p-5;
+  }
+
+  .badge {
+    @apply inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  .badge-draft,
+  .badge-archived {
+    @apply bg-slate-100 text-slate-700;
+  }
+
+  .badge-pending {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .badge-published,
+  .badge-processed {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-unpublished {
+    @apply bg-red-100 text-red-700;
+  }
+
+  .badge-scheduled,
+  .badge-new {
+    @apply bg-royal-100 text-royal-700;
+  }
+
+  .table-admin {
+    @apply w-full text-left text-sm;
+  }
+
+  .table-admin thead {
+    @apply border-b bg-slate-50 text-xs uppercase tracking-wide text-slate-500;
+  }
+
+  .table-admin th {
+    @apply px-5 py-3 font-semibold;
+  }
+
+  .table-admin td {
+    @apply px-5 py-3;
+  }
+
+  .table-admin tbody {
+    @apply divide-y divide-slate-100;
+  }
+
+  .tab {
+    @apply rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100;
+  }
+
+  .tab[aria-current] {
+    @apply bg-nuit text-white hover:bg-nuit;
+  }
+
+  .chip {
+    @apply shrink-0 rounded-full border border-slate-200 px-4 py-2 text-sm font-medium text-nuit transition hover:border-royal hover:text-royal;
+  }
+
+  .chip[aria-current] {
+    @apply border-nuit bg-nuit text-white hover:text-white;
+  }
+
+  .icon-btn {
+    @apply rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-nuit;
+  }
+}

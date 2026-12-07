@@ -1,0 +1,38 @@
+<!--
+  LISTE DES ACTUALITÉS
+  Données : page, crumbs, q (recherche), chips (catégories), count, plural, items, pager
+-->
+<section class="relative overflow-hidden bg-nuit">
+  {{#img}}{{page.hero_src}}||absolute inset-0 h-full w-full opacity-60|2000|eager|deco{{/img}}
+  <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+  <div class="container-site relative py-16 md:py-24">
+    {{> breadcrumbs}}
+    <h1 class="mt-5 max-w-3xl font-serif text-4xl font-semibold leading-tight text-white md:text-5xl">{{page.title}}</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{{page.subtitle}}</p>
+
+    <!-- Recherche d'articles -->
+    <form id="search" class="mt-8 flex max-w-xl overflow-hidden rounded-lg bg-white shadow-lg" role="search">
+      <label for="recherche" class="sr-only">Rechercher une actualité</label>
+      <input id="recherche" name="q" value="{{q}}" placeholder="Rechercher une actualité…" class="flex-1 px-5 py-3.5 text-encre placeholder:text-slate-400 focus:outline-none">
+      {{#q}}<button type="button" id="clear" class="px-3 text-slate-400 hover:text-nuit" aria-label="Effacer">{{#ic}}X{{/ic}}</button>{{/q}}
+      <button class="flex items-center gap-2 bg-soleil px-5 font-semibold text-nuit hover:bg-soleil-600">{{#ic}}Search{{/ic}} <span class="hidden sm:inline">Rechercher</span></button>
+    </form>
+  </div>
+  <div class="absolute bottom-0 left-0 h-1 w-40 bg-soleil" aria-hidden="true"></div>
+</section>
+
+<section class="py-14">
+  <div class="container-site">
+    <div class="mb-10 flex flex-wrap items-center gap-4 border-b border-slate-200 pb-6">
+      <div class="min-w-0 flex-1">{{> chips}}</div>
+      <p class="text-sm text-slate-500">{{count}} article{{#plural}}s{{/plural}}{{#q}} pour « {{q}} »{{/q}}</p>
+    </div>
+    {{#items.length}}
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {{#items}}<div class="reveal" style="transition-delay:{{delay}}ms">{{> article-card}}</div>{{/items}}
+    </div>
+    {{/items.length}}
+    {{^items.length}}{{> empty}}{{/items.length}}
+    {{> pagination}}
+  </div>
+</section>

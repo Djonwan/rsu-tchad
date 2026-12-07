@@ -1,0 +1,14 @@
+<!-- Pagination. Données : pager = {prev, next, pages:[{n, href, current, gap}]} (préparé par pagerVM) -->
+{{#pager}}
+<nav class="mt-12 flex items-center justify-center gap-1" aria-label="Pagination">
+  {{#prev}}<a class="btn-outline px-3" href="{{prev}}" aria-label="Page précédente">{{#ic}}ChevronLeft{{/ic}}</a>{{/prev}}
+  {{^prev}}<span class="btn-outline px-3 opacity-40" aria-hidden="true">{{#ic}}ChevronLeft{{/ic}}</span>{{/prev}}
+  {{#pages}}
+    {{#gap}}<span class="px-2 text-slate-400">…</span>{{/gap}}
+    {{#current}}<span aria-current="page" class="flex h-10 min-w-10 items-center justify-center rounded-md bg-nuit px-3 text-sm font-semibold text-white">{{n}}</span>{{/current}}
+    {{^current}}<a href="{{href}}" class="flex h-10 min-w-10 items-center justify-center rounded-md px-3 text-sm font-semibold text-nuit hover:bg-clair">{{n}}</a>{{/current}}
+  {{/pages}}
+  {{#next}}<a class="btn-outline px-3" href="{{next}}" aria-label="Page suivante">{{#ic}}ChevronRight{{/ic}}</a>{{/next}}
+  {{^next}}<span class="btn-outline px-3 opacity-40" aria-hidden="true">{{#ic}}ChevronRight{{/ic}}</span>{{/next}}
+</nav>
+{{/pager}}

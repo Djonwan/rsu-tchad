@@ -1,0 +1,29 @@
+<!--
+  ALBUM DE LA MÉDIATHÈQUE
+  Données : a (title, description, date, activity_title), crumbs, items (médias : kind, src, alt, caption, credit, isVideo, index)
+-->
+<section class="bg-nuit">
+  <div class="container-site py-12">
+    {{> breadcrumbs}}
+    <h1 class="mt-5 font-serif text-3xl font-semibold text-white md:text-5xl">{{a.title}}</h1>
+    {{#a.description}}<p class="mt-4 max-w-3xl text-white/80">{{a.description}}</p>{{/a.description}}
+    <p class="mt-4 text-sm text-white/60">{{items.length}} média(s){{#a.date}} · {{#fmt_date}}{{a.date}}{{/fmt_date}}{{/a.date}}{{#a.activity_title}} · Activité : {{a.activity_title}}{{/a.activity_title}}</p>
+  </div>
+</section>
+
+<section class="py-12">
+  <div class="container-site">
+    <div class="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+      {{#items}}
+      <figure class="break-inside-avoid">
+        <button data-i="{{index}}" class="group relative block w-full overflow-hidden rounded-lg" aria-label="Agrandir : {{caption}}">
+          {{#isVideo}}<div class="flex aspect-video items-center justify-center bg-nuit text-white">{{#ic}}Play h-12 w-12 text-soleil{{/ic}}</div>{{/isVideo}}
+          {{^isVideo}}{{#img}}{{src}}|{{alt}}|w-full transition duration-500 group-hover:scale-[1.03]|900{{/img}}{{/isVideo}}
+        </button>
+        {{#caption}}<figcaption class="mt-1.5 text-xs text-slate-500">{{caption}}{{#credit}}<span class="text-slate-400"> — {{credit}}</span>{{/credit}}</figcaption>{{/caption}}
+      </figure>
+      {{/items}}
+    </div>
+    <a href="/galerie" class="btn-outline mt-8">{{#ic}}ArrowLeft{{/ic}} Tous les albums</a>
+  </div>
+</section>

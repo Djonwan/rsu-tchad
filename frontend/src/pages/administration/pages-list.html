@@ -1,0 +1,14 @@
+<!-- PAGES INSTITUTIONNELLES : liste. Données : header, pages (slug, title, thumb, updated_at, updated_by_name) -->
+{{> admin-header}}
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  {{#pages}}
+  <a href="/administration/pages/{{slug}}" class="overflow-hidden rounded-xl border border-slate-200 bg-white hover:shadow-card">
+    {{#thumb}}<img src="{{thumb}}" alt="" class="aspect-[3/1] w-full object-cover">{{/thumb}}
+    {{^thumb}}<div class="aspect-[3/1] bg-nuit"></div>{{/thumb}}
+    <div class="p-4">
+      <h2 class="font-semibold text-nuit">{{title}}</h2>
+      <p class="mt-1 text-xs text-slate-500">Modifiée le {{#fmt_datetime}}{{updated_at}}{{/fmt_datetime}}{{#updated_by_name}} par {{updated_by_name}}{{/updated_by_name}}</p>
+    </div>
+  </a>
+  {{/pages}}
+</div>

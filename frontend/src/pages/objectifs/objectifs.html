@@ -1,0 +1,73 @@
+<!--
+  PAGE « OBJECTIFS ET MÉTHODE »
+  Données : page (title, subtitle, content = objectif général, hero_src), crumbs,
+            specific (objectifs spécifiques), principles, steps (méthode PMT), sec.deployment
+-->
+{{> page-hero}}
+
+<!-- Objectif général et objectifs spécifiques -->
+<section class="py-20">
+  <div class="container-site grid gap-12 lg:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow">Objectif général</p>
+      <div class="mt-4 border-l-4 border-soleil pl-6 font-serif text-2xl leading-snug text-nuit md:text-[28px]">{{{page.content}}}</div>
+    </div>
+    <div class="reveal" style="transition-delay:100ms">
+      <p class="eyebrow">Objectifs spécifiques</p>
+      <ul class="mt-5 space-y-3">
+        {{#specific}}
+        <li class="flex gap-3 rounded-lg bg-clair p-4">{{#ic}}CheckCircle2 mt-0.5 h-5 w-5 shrink-0 text-royal{{/ic}}<span class="text-slate-700">{{text}}</span></li>
+        {{/specific}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Principes -->
+<section class="bg-clair py-20">
+  <div class="container-site">
+    <p class="eyebrow">Principes</p>
+    <h2 class="h-section mt-3 max-w-2xl">Les fondements du registre</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {{#principles}}
+      <div class="reveal card h-full p-7" style="transition-delay:{{delay}}ms">
+        <p class="font-serif text-sm font-semibold text-soleil-600">Principe {{number}}</p>
+        <h3 class="mt-2 text-lg font-semibold text-nuit">{{title}}</h3>
+        <p class="mt-2 leading-relaxed text-slate-600">{{text}}</p>
+      </div>
+      {{/principles}}
+    </div>
+  </div>
+</section>
+
+<!-- Méthode PMT -->
+<section class="py-20">
+  <div class="container-site">
+    <p class="eyebrow">Méthode</p>
+    <h2 class="h-section mt-3 max-w-3xl">Le score PMT : estimer le niveau de vie à partir de critères vérifiables</h2>
+    <p class="mt-4 max-w-3xl text-slate-600">Interroger chaque ménage sur l'ensemble de sa consommation serait trop long et trop coûteux. Le test des moyens d'existence (Proxy Means Test) s'appuie sur un nombre restreint de caractéristiques faciles à observer, qui prédisent bien le niveau de consommation.</p>
+    <ol class="mt-10 grid gap-6 md:grid-cols-4">
+      {{#steps}}
+      <li class="reveal relative h-full rounded-xl border border-slate-200 p-6" style="transition-delay:{{delay}}ms">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-nuit font-semibold text-white">{{number}}</span>
+        <h3 class="mt-4 font-semibold text-nuit">{{title}}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{{text}}</p>
+      </li>
+      {{/steps}}
+    </ol>
+  </div>
+</section>
+
+<!-- Stratégie de déploiement -->
+{{#sec.deployment}}
+<section class="bg-nuit py-20 text-white">
+  <div class="container-site grid items-center gap-10 lg:grid-cols-[auto_1fr]">
+    {{#ic}}MapPinned h-16 w-16 text-soleil{{/ic}}
+    <div>
+      <h2 class="font-serif text-3xl font-semibold">Un déploiement progressif sur le territoire</h2>
+      <div class="mt-4 max-w-4xl leading-relaxed text-white/85 [&_strong]:text-soleil">{{{sec.deployment}}}</div>
+      <a href="/publications" class="btn-sun mt-6">Consulter les documents de référence {{#ic}}ArrowRight{{/ic}}</a>
+    </div>
+  </div>
+</section>
+{{/sec.deployment}}

@@ -1,0 +1,28 @@
+<!-- Formulaire d'un compte. Données : r (first_name, last_name, username, email, job_title, is_active), isNew, isMe, roles [{value, label, desc, checked}] -->
+<form class="space-y-4" novalidate>
+  <div class="grid gap-4 md:grid-cols-2">
+    <div><label class="label" for="f-first">Prénom <span class="text-brique">*</span></label><input class="field" id="f-first" name="first_name" required value="{{r.first_name}}"></div>
+    <div><label class="label" for="f-last">Nom <span class="text-brique">*</span></label><input class="field" id="f-last" name="last_name" required value="{{r.last_name}}"></div>
+    <div><label class="label" for="f-username">Identifiant <span class="text-brique">*</span></label><input class="field" id="f-username" name="username" required value="{{r.username}}"></div>
+    <div><label class="label" for="f-email">Adresse électronique <span class="text-brique">*</span></label><input type="email" class="field" id="f-email" name="email" required value="{{r.email}}"></div>
+    <div><label class="label" for="f-job">Fonction</label><input class="field" id="f-job" name="job_title" value="{{r.job_title}}"></div>
+    <div>
+      <label class="label" for="f-password">{{#isNew}}Mot de passe initial <span class="text-brique">*</span>{{/isNew}}{{^isNew}}Nouveau mot de passe (facultatif){{/isNew}}</label>
+      <input class="field font-mono" id="f-password" name="password" autocomplete="new-password" {{#isNew}}required{{/isNew}}>
+      <p class="mt-1 text-xs text-slate-500">10 caractères min., majuscule, minuscule, chiffre et caractère spécial. L'utilisateur devra le changer à la première connexion.</p>
+    </div>
+  </div>
+  <fieldset>
+    <legend class="label">Rôle</legend>
+    <div class="grid gap-2 md:grid-cols-3">
+      {{#roles}}
+      <label class="cursor-pointer rounded-lg border p-3 text-sm has-[:checked]:border-royal has-[:checked]:bg-royal-50">
+        <input type="radio" name="role" value="{{value}}" class="sr-only" {{#checked}}checked{{/checked}}>
+        <span class="block font-semibold text-nuit">{{label}}</span><span class="text-xs text-slate-600">{{desc}}</span>
+      </label>
+      {{/roles}}
+    </div>
+  </fieldset>
+  {{^isMe}}<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" {{#r.is_active}}checked{{/r.is_active}} class="rounded text-royal"> Compte actif</label>{{/isMe}}
+  <button class="btn-primary">Enregistrer</button>
+</form>

@@ -1,0 +1,85 @@
+<!--
+  CONTACT
+  Données : page, crumbs, s (coordonnées), tel (numéro vert sans espaces), socials, map (bbox, lat, lng), subjects
+-->
+{{> page-hero}}
+<section class="py-16">
+  <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.35fr]">
+
+    <!-- Coordonnées officielles et carte -->
+    <div class="space-y-6">
+      <div class="card p-7">
+        <h2 class="font-serif text-2xl font-semibold text-nuit">Coordonnées officielles</h2>
+        <ul class="mt-6 space-y-5 text-[15px]">
+          {{#s.address}}
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-royal-50">{{#ic}}MapPin h-5 w-5 text-royal{{/ic}}</span>
+            <span><span class="block text-xs font-semibold uppercase text-slate-500">Adresse</span>{{s.address}}{{#s.po_box}}, {{s.po_box}}{{/s.po_box}}</span></li>
+          {{/s.address}}
+          {{#s.toll_free}}
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-soleil-100">{{#ic}}Phone h-5 w-5 text-nuit{{/ic}}</span>
+            <span><span class="block text-xs font-semibold uppercase text-slate-500">Numéro vert (gratuit)</span><a href="tel:{{tel}}" class="text-lg font-semibold text-nuit">{{s.toll_free}}</a></span></li>
+          {{/s.toll_free}}
+          {{#s.phone}}
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-royal-50">{{#ic}}Phone h-5 w-5 text-royal{{/ic}}</span>
+            <span><span class="block text-xs font-semibold uppercase text-slate-500">Téléphone</span>{{s.phone}}</span></li>
+          {{/s.phone}}
+          {{#s.email}}
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-royal-50">{{#ic}}Mail h-5 w-5 text-royal{{/ic}}</span>
+            <span><span class="block text-xs font-semibold uppercase text-slate-500">Courriel</span><a href="mailto:{{s.email}}" class="link-underline">{{s.email}}</a></span></li>
+          {{/s.email}}
+          {{#s.opening_hours}}
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-royal-50">{{#ic}}Clock h-5 w-5 text-royal{{/ic}}</span>
+            <span><span class="block text-xs font-semibold uppercase text-slate-500">Horaires</span>{{s.opening_hours}}</span></li>
+          {{/s.opening_hours}}
+        </ul>
+        {{#socials.length}}
+        <div class="mt-6 flex gap-2 border-t pt-6">
+          {{#socials}}<a href="{{href}}" target="_blank" rel="noopener noreferrer" aria-label="{{label}}" class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-nuit hover:border-royal hover:text-royal">{{#social}}{{key}}{{/social}}</a>{{/socials}}
+        </div>
+        {{/socials.length}}
+      </div>
+      <div class="overflow-hidden rounded-xl border border-slate-200">
+        <iframe title="Localisation de l'INSEED à N'Djamena" class="h-72 w-full" loading="lazy"
+                src="https://www.openstreetmap.org/export/embed.html?bbox={{map.bbox}}&amp;layer=mapnik&amp;marker={{map.lat}},{{map.lng}}"></iframe>
+        <a href="https://www.openstreetmap.org/?mlat={{map.lat}}&amp;mlon={{map.lng}}#map=16/{{map.lat}}/{{map.lng}}" target="_blank" rel="noopener noreferrer"
+           class="block bg-clair px-4 py-2 text-center text-xs font-medium text-royal hover:underline">Agrandir la carte</a>
+      </div>
+    </div>
+
+    <!-- Formulaire de contact -->
+    <div class="card p-7 md:p-10" id="contact-box">
+      <form id="contact-form">
+        <h2 class="font-serif text-2xl font-semibold text-nuit">Formulaire de contact</h2>
+        <p class="mt-1 text-sm text-slate-500">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          <div><label class="label" for="c-name">Nom complet *</label><input id="c-name" name="name" required maxlength="120" class="field" autocomplete="name"></div>
+          <div><label class="label" for="c-email">Adresse électronique *</label><input id="c-email" name="email" type="email" required class="field" autocomplete="email"></div>
+          <div><label class="label" for="c-phone">Téléphone</label><input id="c-phone" name="phone" class="field" autocomplete="tel"></div>
+          <div><label class="label" for="c-org">Organisation</label><input id="c-org" name="organisation" class="field" autocomplete="organization"></div>
+          <div class="sm:col-span-2"><label class="label" for="c-subject">Objet *</label>
+            <select id="c-subject" name="subject" class="field">{{#subjects}}<option value="{{value}}">{{label}}</option>{{/subjects}}</select></div>
+          <div class="sm:col-span-2"><label class="label" for="c-msg">Message *</label>
+            <textarea id="c-msg" name="message" required minlength="20" maxlength="4000" rows="6" class="field"></textarea>
+            <p class="mt-1 text-right text-xs text-slate-400"><span id="count">0</span> / 4000</p></div>
+          <!-- Champ piège invisible : les robots le remplissent, pas les humains -->
+          <div class="hidden" aria-hidden="true"><label for="c-web">Site web</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+          <label class="flex gap-3 text-sm text-slate-600 sm:col-span-2">
+            <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 rounded border-slate-300 text-royal focus:ring-royal">
+            <span>J'accepte que mes données soient utilisées uniquement pour traiter ma demande. Elles ne sont ni publiées ni transmises à des tiers. *</span>
+          </label>
+        </div>
+        <div id="contact-error" class="mt-5 hidden"></div>
+        <button class="btn-primary mt-7 w-full py-3 sm:w-auto">{{#ic}}Send{{/ic}} <span>Envoyer le message</span></button>
+      </form>
+
+      <!-- Message affiché après l'envoi -->
+      <template id="contact-success">
+        <div class="flex flex-col items-center py-16 text-center" role="status">
+          {{#ic}}CheckCircle2 h-16 w-16 text-green-600{{/ic}}
+          <h2 class="mt-5 font-serif text-2xl font-semibold text-nuit">Message envoyé</h2>
+          <p class="mt-2 max-w-md text-slate-600">Merci. Votre message a bien été transmis à l'Unité de gestion du RSU qui vous répondra dans les meilleurs délais.</p>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>

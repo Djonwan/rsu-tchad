@@ -1,0 +1,26 @@
+<!-- PARTENAIRES : tableau. Données : header, actions, rows (id, name, acronym, short, logo, kind_label, is_active, first, last) -->
+{{> admin-header}}
+{{#rows.length}}
+<div class="panel overflow-x-auto">
+  <table class="table-admin">
+    <thead><tr><th></th><th>Partenaire</th><th>Type</th><th>Affiché</th><th></th></tr></thead>
+    <tbody>
+      {{#rows}}
+      <tr>
+        <td class="w-20">{{#logo}}<img src="{{logo}}" alt="" class="h-10 w-14 object-contain">{{/logo}}{{^logo}}{{> monogram}}{{/logo}}</td>
+        <td><p class="font-medium text-nuit">{{acronym}}{{^acronym}}{{name}}{{/acronym}}</p><p class="text-xs text-slate-500">{{name}}</p></td>
+        <td class="text-slate-600">{{kind_label}}</td>
+        <td>{{#is_active}}<span class="badge badge-published">Oui</span>{{/is_active}}{{^is_active}}<span class="badge badge-draft">Non</span>{{/is_active}}</td>
+        <td class="whitespace-nowrap text-right">
+          <button data-move="{{index}}" data-dir="-1" {{#first}}disabled{{/first}} class="icon-btn disabled:opacity-30" title="Monter">{{#ic}}ArrowUp{{/ic}}</button>
+          <button data-move="{{index}}" data-dir="1" {{#last}}disabled{{/last}} class="icon-btn disabled:opacity-30" title="Descendre">{{#ic}}ArrowDown{{/ic}}</button>
+          <button data-edit="{{id}}" class="icon-btn" title="Modifier">{{#ic}}Pencil{{/ic}}</button>
+          <button data-del="{{id}}" class="icon-btn hover:text-brique" title="Supprimer">{{#ic}}Trash2{{/ic}}</button>
+        </td>
+      </tr>
+      {{/rows}}
+    </tbody>
+  </table>
+</div>
+{{/rows.length}}
+{{^rows.length}}{{> empty}}{{/rows.length}}

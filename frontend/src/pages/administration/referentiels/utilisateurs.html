@@ -1,0 +1,25 @@
+<!-- UTILISATEURS : tableau. Données : header, actions, rows (id, full_name, username, email, role_label, last_login, is_active, locked, isMe) -->
+{{> admin-header}}
+<div class="panel overflow-x-auto">
+  <table class="table-admin">
+    <thead><tr><th>Nom</th><th>Rôle</th><th>Dernière connexion</th><th>État</th><th></th></tr></thead>
+    <tbody>
+      {{#rows}}
+      <tr>
+        <td><p class="font-medium text-nuit">{{full_name}}{{^full_name}}{{username}}{{/full_name}}</p><p class="text-xs text-slate-500">{{email}} · {{username}}</p></td>
+        <td class="text-slate-600">{{role_label}}</td>
+        <td class="text-xs text-slate-500">{{#last_login}}{{#fmt_datetime}}{{last_login}}{{/fmt_datetime}}{{/last_login}}{{^last_login}}Jamais{{/last_login}}</td>
+        <td>
+          {{#locked}}<span class="badge badge-unpublished">Verrouillé</span>{{/locked}}
+          {{^locked}}{{#is_active}}<span class="badge badge-published">Actif</span>{{/is_active}}{{^is_active}}<span class="badge badge-draft">Désactivé</span>{{/is_active}}{{/locked}}
+        </td>
+        <td class="whitespace-nowrap text-right">
+          {{#locked}}<button data-unlock="{{id}}" class="icon-btn" title="Déverrouiller">{{#ic}}Unlock{{/ic}}</button>{{/locked}}
+          <button data-edit="{{id}}" class="icon-btn" title="Modifier">{{#ic}}Pencil{{/ic}}</button>
+          {{^isMe}}<button data-del="{{id}}" class="icon-btn hover:text-brique" title="Supprimer">{{#ic}}Trash2{{/ic}}</button>{{/isMe}}
+        </td>
+      </tr>
+      {{/rows}}
+    </tbody>
+  </table>
+</div>

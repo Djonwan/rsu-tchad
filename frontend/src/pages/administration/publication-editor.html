@@ -1,0 +1,46 @@
+<!--
+  ÉDITION D'UN DOCUMENT (PDF)
+  Données : heading, it, kinds [{value, label, selected}], file (fichier actuel : url, size, downloads), + panneau de publication
+-->
+<a href="/administration/publications" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-nuit">{{#ic}}ArrowLeft{{/ic}} Publications</a>
+<h1 class="mb-6 text-2xl font-semibold text-nuit">{{heading}}</h1>
+
+<form id="ed" novalidate class="grid gap-6 xl:grid-cols-[1fr_340px]">
+  <div class="space-y-6">
+    <section class="panel"><div class="panel-body grid gap-5 md:grid-cols-2">
+      <div class="md:col-span-2"><label class="label" for="title">Titre <span class="text-brique">*</span></label><input class="field text-lg font-semibold" id="title" name="title" value="{{it.title}}"></div>
+      <div>
+        <label class="label" for="category">Catégorie <span class="text-brique">*</span></label>
+        <select class="field" id="category" name="category">{{#kinds}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/kinds}}</select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="label" for="date">Date du document <span class="text-brique">*</span></label><input type="date" class="field" id="date" name="date" value="{{it.date}}"></div>
+        <div><label class="label" for="pages">Nombre de pages</label><input type="number" min="1" class="field" id="pages" name="pages" value="{{it.pages}}"></div>
+      </div>
+      <div class="md:col-span-2">
+        <div class="flex justify-between"><label class="label" for="description">Description</label><span class="text-xs text-slate-400" data-counter="description" data-max="800"></span></div>
+        <textarea class="field" id="description" name="description" rows="4" maxlength="800">{{it.description}}</textarea>
+      </div>
+    </div></section>
+    {{> admin-seo}}
+  </div>
+
+  <div class="space-y-6">
+    {{> admin-publish}}
+    <section class="panel">
+      <h2 class="panel-title">Fichier PDF</h2>
+      <div class="panel-body">
+        {{#file}}
+        <a href="{{url}}" target="_blank" rel="noopener" class="mb-3 flex items-center gap-3 rounded-lg border p-3 text-sm hover:border-royal">
+          {{#ic}}FileText h-8 w-8 text-brique{{/ic}}
+          <span><span class="block font-medium text-nuit">Fichier actuel</span><span class="text-xs text-slate-500">{{#fmt_size}}{{size}}{{/fmt_size}} · {{downloads}} téléchargement(s)</span></span>
+        </a>
+        {{/file}}
+        <p id="new-file" class="mb-3 hidden rounded-lg bg-royal-50 p-3 text-sm text-royal"></p>
+        <label class="btn-outline w-full cursor-pointer">{{#ic}}Upload{{/ic}} {{#file}}Remplacer le PDF{{/file}}{{^file}}Choisir le PDF{{/file}}
+          <input type="file" id="pdf" accept="application/pdf,.pdf" hidden></label>
+        <p class="mt-2 text-xs text-slate-500">Format PDF uniquement, 25 Mo maximum. Le fichier est obligatoire pour publier.</p>
+      </div>
+    </section>
+  </div>
+</form>

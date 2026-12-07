@@ -1,0 +1,71 @@
+<!--
+  ÉDITION D'UNE ACTIVITÉ
+  Données : heading, it, kinds [{value, label, selected}], provinces, description (éditeur riche), cover, photos, hasItem,
+            + données du panneau de publication
+-->
+<a href="/administration/activites" class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-nuit">{{#ic}}ArrowLeft{{/ic}} Activités</a>
+<h1 class="mb-6 text-2xl font-semibold text-nuit">{{heading}}</h1>
+
+<form id="ed" novalidate class="grid gap-6 xl:grid-cols-[1fr_340px]">
+  <div class="space-y-6">
+    <section class="panel"><div class="panel-body grid gap-5 md:grid-cols-2">
+      <div class="md:col-span-2"><label class="label" for="title">Titre <span class="text-brique">*</span></label><input class="field text-lg font-semibold" id="title" name="title" value="{{it.title}}"></div>
+      <div>
+        <label class="label" for="kind">Type d'activité <span class="text-brique">*</span></label>
+        <select class="field" id="kind" name="kind">{{#kinds}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/kinds}}</select>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="label" for="date">Date <span class="text-brique">*</span></label><input type="date" class="field" id="date" name="date" value="{{it.date}}"></div>
+        <div><label class="label" for="end_date">Date de fin</label><input type="date" class="field" id="end_date" name="end_date" value="{{it.end_date}}"></div>
+      </div>
+      <div><label class="label" for="location">Lieu</label><input class="field" id="location" name="location" value="{{it.location}}" placeholder="Ville, localité, site…"></div>
+      <div>
+        <label class="label" for="province">Province</label>
+        <input class="field" id="province" name="province" value="{{it.province}}" list="provinces">
+        <datalist id="provinces">{{#provinces}}<option value="{{.}}">{{/provinces}}</datalist>
+      </div>
+      <div class="md:col-span-2">
+        <div class="flex justify-between"><label class="label" for="summary">Résumé</label><span class="text-xs text-slate-400" data-counter="summary" data-max="400"></span></div>
+        <textarea class="field" id="summary" name="summary" rows="3" maxlength="400">{{it.summary}}</textarea>
+      </div>
+      <div class="md:col-span-2"><p class="label">Description</p>{{#description}}{{> admin-richtext}}{{/description}}</div>
+    </div></section>
+
+    <!-- Photographies de l'activité -->
+    <section class="panel">
+      <div class="panel-title">
+        <span>Photographies ({{photos.length}})</span>
+        {{#hasItem}}<label class="btn-outline cursor-pointer py-1.5 text-xs">{{#ic}}ImagePlus{{/ic}} Ajouter des photos<input type="file" id="add-photos" multiple accept="image/jpeg,image/png,image/webp" hidden></label>{{/hasItem}}
+      </div>
+      <div class="panel-body">
+        {{^hasItem}}<p class="text-sm text-slate-500">Enregistrez d'abord l'activité pour ajouter des photos.</p>{{/hasItem}}
+        {{#hasItem}}
+          {{^photos.length}}<p class="text-sm text-slate-500">Aucune photo. Vous pouvez en sélectionner plusieurs à la fois.</p>{{/photos.length}}
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {{#photos}}
+            <div class="overflow-hidden rounded-lg border">
+              <div class="relative">
+                <img src="{{image}}" alt="{{caption}}" class="aspect-video w-full object-cover">
+                <button type="button" data-del-photo="{{id}}" class="absolute right-1.5 top-1.5 rounded-full bg-white/90 p-1.5 text-brique" aria-label="Supprimer">{{#ic}}Trash2 h-3.5 w-3.5{{/ic}}</button>
+              </div>
+              <input class="w-full border-t px-2 py-1.5 text-xs focus:outline-none" placeholder="Légende…" value="{{caption}}" data-caption="{{id}}">
+            </div>
+            {{/photos}}
+          </div>
+        {{/hasItem}}
+      </div>
+    </section>
+    {{> admin-seo}}
+  </div>
+
+  <div class="space-y-6">
+    {{> admin-publish}}
+    <section class="panel">
+      <h2 class="panel-title">Photo principale</h2>
+      <div class="panel-body space-y-3">
+        {{#cover}}{{> admin-image}}{{/cover}}
+        <div><label class="label" for="cover_alt">Texte alternatif</label><input class="field" id="cover_alt" name="cover_alt" value="{{it.cover_alt}}"></div>
+      </div>
+    </section>
+  </div>
+</form>

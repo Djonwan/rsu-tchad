@@ -1,0 +1,16 @@
+<!-- Formulaire d'un partenaire. Données : r (name, acronym, description, role, website, is_active), kinds [{value, label, selected}], logo (sélecteur d'image) -->
+<form class="grid gap-4 md:grid-cols-[1fr_240px]" novalidate>
+  <div class="space-y-4">
+    <div class="grid grid-cols-[1fr_140px] gap-3">
+      <div><label class="label" for="f-name">Nom complet <span class="text-brique">*</span></label><input class="field" id="f-name" name="name" required value="{{r.name}}"></div>
+      <div><label class="label" for="f-acronym">Sigle</label><input class="field" id="f-acronym" name="acronym" value="{{r.acronym}}"></div>
+    </div>
+    <div><label class="label" for="f-kind">Type</label><select class="field" id="f-kind" name="kind">{{#kinds}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/kinds}}</select></div>
+    <div><label class="label" for="f-description">Courte description</label><textarea class="field" id="f-description" name="description" rows="2">{{r.description}}</textarea></div>
+    <div><label class="label" for="f-role">Rôle dans le dispositif</label><textarea class="field" id="f-role" name="role" rows="3">{{r.role}}</textarea></div>
+    <div><label class="label" for="f-website">Site officiel</label><input type="url" class="field" id="f-website" name="website" value="{{r.website}}" placeholder="https://"></div>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" {{#r.is_active}}checked{{/r.is_active}} class="rounded text-royal"> Afficher sur le site</label>
+    <button class="btn-primary">Enregistrer</button>
+  </div>
+  {{#logo}}{{> admin-image}}{{/logo}}
+</form>

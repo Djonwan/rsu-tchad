@@ -1,0 +1,20 @@
+<!-- Carte d'actualité. Données : un article (title, slug, excerpt, category, cover_src, cover_alt, publish_at) ; large = vrai pour la mise en avant -->
+<article class="group card flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lg">
+  <a href="/actualites/{{slug}}" class="relative block overflow-hidden" tabindex="-1" aria-hidden="true">
+    {{#large}}{{#img}}{{cover_src}}|{{cover_alt}}|aspect-[16/9] w-full transition duration-500 group-hover:scale-[1.03]|1400{{/img}}{{/large}}
+    {{^large}}{{#img}}{{cover_src}}|{{cover_alt}}|aspect-[16/10] w-full transition duration-500 group-hover:scale-[1.03]|800{{/img}}{{/large}}
+    {{#category}}<span class="absolute left-4 top-4 rounded bg-white/95 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-nuit">{{name}}</span>{{/category}}
+  </a>
+  <div class="flex flex-1 flex-col p-5 md:p-6">
+    <time datetime="{{publish_at}}" class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+      {{#ic}}CalendarDays h-3.5 w-3.5{{/ic}} {{#fmt_date}}{{publish_at}}{{/fmt_date}}
+    </time>
+    <h3 class="mt-2 font-serif font-semibold leading-snug text-nuit group-hover:text-royal {{#large}}text-2xl md:text-[28px]{{/large}}{{^large}}text-lg{{/large}}">
+      <a href="/actualites/{{slug}}">{{title}}</a>
+    </h3>
+    {{#excerpt}}<p class="mt-3 text-sm leading-relaxed text-slate-600 {{^large}}line-clamp-3{{/large}}">{{excerpt}}</p>{{/excerpt}}
+    <span class="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-royal">
+      Lire la suite {{#ic}}ArrowUpRight h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5{{/ic}}
+    </span>
+  </div>
+</article>

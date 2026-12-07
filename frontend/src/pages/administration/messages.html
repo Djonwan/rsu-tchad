@@ -1,0 +1,33 @@
+<!--
+  MESSAGES REÇUS (formulaire de contact)
+  Données : header, actions, tabs (filtres), messages (id, name, subject_label, message, isNew, created_at), pager
+-->
+{{> admin-header}}
+<div class="mb-4 flex w-fit gap-1 rounded-lg bg-white p-1 shadow-sm">
+  {{#tabs}}<a href="{{href}}" data-keep-scroll class="tab" {{#current}}aria-current="true"{{/current}}>{{label}}</a>{{/tabs}}
+</div>
+<div class="grid gap-6 xl:grid-cols-[420px_1fr]">
+  <div class="panel overflow-hidden">
+    {{#messages.length}}
+    <ul class="divide-y">
+      {{#messages}}
+      <li>
+        <button data-msg="{{id}}" class="w-full px-5 py-4 text-left hover:bg-slate-50">
+          <div class="flex items-center justify-between gap-2">
+            <span class="truncate {{#isNew}}font-semibold text-nuit{{/isNew}}{{^isNew}}text-slate-700{{/isNew}}">{{name}}</span>
+            <span class="shrink-0 text-xs text-slate-400">{{#fmt_datetime}}{{created_at}}{{/fmt_datetime}}</span>
+          </div>
+          <p class="mt-0.5 text-xs font-medium text-royal">{{subject_label}}</p>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-500">{{message}}</p>
+        </button>
+      </li>
+      {{/messages}}
+    </ul>
+    {{/messages.length}}
+    {{^messages.length}}<div class="p-6">{{> empty}}</div>{{/messages.length}}
+  </div>
+  <div id="detail">
+    <div class="hidden h-full min-h-64 items-center justify-center rounded-xl border border-dashed border-slate-300 text-sm text-slate-400 xl:flex">Sélectionnez un message</div>
+  </div>
+</div>
+{{> pagination}}

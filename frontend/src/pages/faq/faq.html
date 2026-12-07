@@ -1,0 +1,44 @@
+<!--
+  QUESTIONS FRÉQUENTES
+  Données : page, crumbs, groups = [{name, items: [{id, question, answer, text}]}]
+-->
+{{> page-hero}}
+<section class="py-16">
+  <div class="container-site grid gap-12 lg:grid-cols-[1fr_320px]">
+    <div>
+      <div class="relative mb-10">
+        <label for="faq-q" class="sr-only">Rechercher dans les questions</label>
+        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">{{#ic}}Search h-5 w-5{{/ic}}</span>
+        <input id="faq-q" placeholder="Rechercher une question…" class="field py-3.5 pl-12 text-base">
+      </div>
+      <p id="faq-none" class="hidden rounded-xl border border-dashed border-slate-300 bg-clair p-10 text-center text-nuit">Aucune question ne correspond à votre recherche.</p>
+
+      {{#groups}}
+      <div class="faq-group mb-10">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-royal">{{name}}</h2>
+        <div class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+          {{#items}}
+          <div class="faq-item" data-text="{{text}}">
+            <h3>
+              <button data-toggle="{{id}}" aria-expanded="false" aria-controls="faq-{{id}}" class="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-nuit hover:text-royal">
+                {{question}}{{#ic}}ChevronDown chev h-5 w-5 shrink-0 text-royal transition{{/ic}}
+              </button>
+            </h3>
+            <div id="faq-{{id}}" hidden class="rich px-6 pb-6 text-[15px]">{{{answer}}}</div>
+          </div>
+          {{/items}}
+        </div>
+      </div>
+      {{/groups}}
+    </div>
+
+    <aside>
+      <div class="card sticky top-28 p-7">
+        {{#ic}}MessageSquare h-8 w-8 text-royal{{/ic}}
+        <h2 class="mt-4 font-serif text-xl font-semibold text-nuit">Vous ne trouvez pas votre réponse ?</h2>
+        <p class="mt-2 text-sm text-slate-600">L'Unité de gestion du RSU répond aux demandes d'information officielles.</p>
+        <a href="/contact" class="btn-primary mt-5 w-full">Poser une question</a>
+      </div>
+    </aside>
+  </div>
+</section>

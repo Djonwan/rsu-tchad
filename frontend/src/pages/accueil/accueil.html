@@ -1,0 +1,208 @@
+<!--
+  PAGE D'ACCUEIL
+  Données (préparées dans accueil.ts) :
+    page       : page « accueil » (title, subtitle, content, hero_src)
+    sec        : blocs de la page (hero_kicker, intro_title, pillars, process, notice)
+    figures    : indicateurs clés validés
+    featured   : actualité mise en avant ; others : 3 actualités suivantes
+    activities : 3 dernières activités ; photo1, photo2 : visuels de la présentation
+    partners   : partenaires affichés ; s : paramètres du site (message institutionnel)
+-->
+
+<!-- 1. Bannière -->
+<section class="relative isolate overflow-hidden bg-nuit">
+  {{#img}}{{page.hero_src}}||absolute inset-0 -z-10 h-full w-full|2200|eager|deco{{/img}}
+  <div class="hero-shade absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container-site pb-40 pt-20 md:pb-48 md:pt-28">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-soleil">{{sec.hero_kicker}}</p>
+      <h1 class="mt-5 font-serif text-[2.6rem] font-semibold leading-[1.08] text-white md:text-6xl">{{page.title}}</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">{{page.subtitle}}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/a-propos" class="btn-sun px-6 py-3">Découvrir le RSU {{#ic}}ArrowRight{{/ic}}</a>
+        <a href="/actualites" class="btn-ghost px-6 py-3">Dernières actualités</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Indicateurs statistiques validés -->
+{{#figures.length}}
+<section class="relative z-10 -mt-24 md:-mt-28" aria-label="Chiffres clés">
+  <div class="container-site">
+    <div class="card grid divide-y divide-slate-100 overflow-hidden sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      {{#figures}}
+      <div class="relative p-6 md:p-8">
+        <div class="reveal" style="transition-delay:{{delay}}ms">
+          <p class="font-serif text-4xl font-semibold text-nuit md:text-[2.75rem]">{{value}}</p>
+          <p class="mt-1 text-sm font-semibold uppercase tracking-wide text-royal">{{label}}</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">{{description}}</p>
+          {{#source}}<p class="mt-3 text-[11px] text-slate-400">Source : {{source}}</p>{{/source}}
+        </div>
+        {{#first}}<span class="absolute left-0 top-0 h-full w-1 bg-soleil" aria-hidden="true"></span>{{/first}}
+      </div>
+      {{/figures}}
+    </div>
+  </div>
+</section>
+{{/figures.length}}
+
+<!-- 3. Présentation synthétique -->
+<section class="py-20 md:py-28">
+  <div class="container-site grid items-center gap-14 lg:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow">Le registre en bref</p>
+      <h2 class="h-section mt-3">{{sec.intro_title}}</h2>
+      <div class="rich mt-6 text-[17px]">{{{page.content}}}</div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        {{#sec.pillars}}
+        <div class="rounded-xl border border-slate-200 p-5">
+          {{#ic}}{{icon}} h-6 w-6 text-royal{{/ic}}
+          <h3 class="mt-3 font-semibold text-nuit">{{title}}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{{text}}</p>
+        </div>
+        {{/sec.pillars}}
+      </div>
+      <a href="/objectifs" class="mt-8 inline-flex items-center gap-2 font-semibold text-royal hover:gap-3">Nos objectifs et notre méthode {{#ic}}ArrowRight{{/ic}}</a>
+    </div>
+    <div class="reveal relative" style="transition-delay:120ms">
+      <div class="pattern-dots absolute -right-6 -top-6 h-40 w-40 rounded-xl" aria-hidden="true"></div>
+      <div class="relative grid grid-cols-5 gap-4">
+        {{#photo1}}{{#img}}{{cover_src}}|{{cover_alt}}|col-span-3 aspect-[3/4] w-full rounded-xl|900{{/img}}{{/photo1}}
+        <div class="col-span-2 flex flex-col gap-4 pt-12">
+          {{#photo2}}{{#img}}{{cover_src}}|{{cover_alt}}|aspect-square w-full rounded-xl|600{{/img}}{{/photo2}}
+          <div class="rounded-xl bg-nuit p-5 text-white">
+            <p class="font-serif text-3xl font-semibold text-soleil">PMT</p>
+            <p class="mt-1 text-sm text-white/80">Un score objectif et vérifiable pour classer les ménages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Message institutionnel -->
+{{#s.message_text}}
+<section class="bg-clair py-20">
+  <div class="container-site">
+    <div class="reveal mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[auto_1fr]">
+      <div class="mx-auto">
+        {{#s.message_photo}}<img src="{{s.message_photo}}" alt="{{s.message_author}}" class="h-40 w-40 rounded-full object-cover shadow-card ring-4 ring-white">{{/s.message_photo}}
+        {{^s.message_photo}}<div class="flex h-40 w-40 items-center justify-center rounded-full bg-white shadow-card ring-4 ring-white">{{#ic}}Quote h-14 w-14 text-soleil{{/ic}}</div>{{/s.message_photo}}
+      </div>
+      <figure>
+        <p class="eyebrow">Message institutionnel</p>
+        <blockquote class="mt-4 font-serif text-xl leading-relaxed text-nuit md:text-2xl [&_p+p]:mt-4">{{{s.message_text}}}</blockquote>
+        <figcaption class="mt-6 text-sm"><span class="font-semibold text-nuit">{{s.message_author}}</span>{{#s.message_role}}<span class="text-slate-500"> — {{s.message_role}}</span>{{/s.message_role}}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+{{/s.message_text}}
+
+<!-- 5. Étapes du processus -->
+{{#sec.process.length}}
+<section class="relative overflow-hidden bg-nuit py-20 md:py-28">
+  <div class="pattern-dots absolute inset-0 opacity-30" aria-hidden="true"></div>
+  <div class="container-site relative">
+    <div class="mb-10 max-w-2xl">
+      <p class="eyebrow text-soleil">Comment ça marche</p>
+      <h2 class="h-section mt-3 text-white">Du terrain à la décision : les étapes du registre</h2>
+      <p class="mt-4 text-base leading-relaxed text-white/80">Chaque opération d'enregistrement suit un processus harmonisé, conduit par l'INSEED avec les autorités locales et les partenaires.</p>
+    </div>
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {{#processSteps}}
+      <li class="reveal h-full rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur" style="transition-delay:{{delay}}ms">
+        <span class="font-serif text-5xl font-semibold text-soleil/90">0{{number}}</span>
+        <h3 class="mt-4 text-lg font-semibold text-white">{{title}}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-white/70">{{text}}</p>
+      </li>
+      {{/processSteps}}
+    </ol>
+    {{#sec.notice}}
+    <div class="mt-10 flex gap-4 rounded-xl border-l-4 border-soleil bg-white/[0.06] p-5 text-white/90">
+      {{#ic}}Info mt-0.5 h-5 w-5 shrink-0 text-soleil{{/ic}}
+      <p class="text-sm leading-relaxed md:text-base">{{sec.notice}}</p>
+    </div>
+    {{/sec.notice}}
+  </div>
+</section>
+{{/sec.process.length}}
+
+<!-- 6. Dernières actualités -->
+<section class="py-20 md:py-28">
+  <div class="container-site">
+    <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl"><p class="eyebrow">Actualités</p><h2 class="h-section mt-3">Les dernières informations du RSU</h2></div>
+      <a href="/actualites" class="btn-outline">Toutes les actualités {{#ic}}ArrowRight{{/ic}}</a>
+    </div>
+    {{#featured}}
+    <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+      <div class="reveal">{{> article-card}}</div>
+      <div class="reveal" style="transition-delay:100ms">{{#others}}{{> article-row}}{{/others}}</div>
+    </div>
+    {{/featured}}
+    {{^featured}}<p class="text-slate-500">Aucune actualité publiée.</p>{{/featured}}
+  </div>
+</section>
+
+<!-- 7. Activités récentes -->
+{{#activities.length}}
+<section class="bg-clair py-20 md:py-28">
+  <div class="container-site">
+    <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Sur le terrain</p><h2 class="h-section mt-3">Activités récentes</h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-600">Missions, enrôlements, formations et rencontres avec les communautés.</p>
+      </div>
+      <a href="/activites" class="btn-outline">Toutes les activités {{#ic}}ArrowRight{{/ic}}</a>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {{#activities}}<div class="reveal" style="transition-delay:{{delay}}ms">{{> activity-card}}</div>{{/activities}}
+    </div>
+  </div>
+</section>
+{{/activities.length}}
+
+<!-- 8. Partenaires -->
+{{#partners.length}}
+<section class="py-20">
+  <div class="container-site">
+    <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl"><p class="eyebrow">Ils nous accompagnent</p><h2 class="h-section mt-3">Institutions et partenaires</h2></div>
+      <a href="/partenaires" class="btn-outline">Voir les partenaires {{#ic}}ArrowRight{{/ic}}</a>
+    </div>
+    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {{#partners}}
+      <li>
+        <a href="/partenaires" title="{{name}}" class="flex h-28 flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-center transition hover:border-royal hover:shadow-card">
+          {{#logo}}<img src="{{logo}}" alt="{{name}}" class="max-h-14 max-w-full object-contain grayscale transition hover:grayscale-0" loading="lazy">{{/logo}}
+          {{^logo}}{{> monogram}}{{/logo}}
+          <span class="line-clamp-1 text-[11px] font-medium text-slate-500">{{caption}}</span>
+        </a>
+      </li>
+      {{/partners}}
+    </ul>
+  </div>
+</section>
+{{/partners.length}}
+
+<!-- 9. Appels à l'action -->
+<section class="pb-24">
+  <div class="container-site grid gap-6 md:grid-cols-2">
+    <a href="/publications" class="group relative overflow-hidden rounded-2xl bg-royal p-8 text-white md:p-10">
+      {{#ic}}FileSearch h-9 w-9 text-soleil{{/ic}}
+      <h2 class="mt-5 font-serif text-2xl font-semibold">Publications et documentation</h2>
+      <p class="mt-2 max-w-md text-white/80">Rapports, notes techniques, textes de référence et supports de sensibilisation à télécharger.</p>
+      <span class="mt-6 inline-flex items-center gap-2 font-semibold">Consulter la bibliothèque {{#ic}}Download{{/ic}}</span>
+      <span class="absolute -bottom-10 -right-10 h-40 w-40 rounded-full border-[24px] border-white/10 transition group-hover:scale-110" aria-hidden="true"></span>
+    </a>
+    <a href="/contact" class="group relative overflow-hidden rounded-2xl bg-soleil p-8 text-nuit md:p-10">
+      {{#ic}}Mail h-9 w-9{{/ic}}
+      <h2 class="mt-5 font-serif text-2xl font-semibold">Une question sur le RSU ?</h2>
+      <p class="mt-2 max-w-md text-nuit/80">Citoyens, partenaires, médias ou chercheurs : l'Unité de gestion du RSU vous répond.</p>
+      <span class="mt-6 inline-flex items-center gap-2 font-semibold">Nous écrire {{#ic}}ArrowRight{{/ic}}</span>
+      <span class="absolute -bottom-10 -right-10 h-40 w-40 rounded-full border-[24px] border-nuit/10 transition group-hover:scale-110" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+<!-- MON COMPTE (changement de mot de passe). Données : user (full_name, role_label), forced -->
+<div class="mb-8">
+  <h1 class="text-2xl font-semibold text-nuit">Mon compte</h1>
+  <p class="mt-1 text-sm text-slate-500">{{user.full_name}} · {{user.role_label}}</p>
+</div>
+{{#forced}}
+<div class="mb-6 flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+  {{#ic}}AlertTriangle h-5 w-5 shrink-0{{/ic}} Pour des raisons de sécurité, vous devez définir un nouveau mot de passe personnel avant de continuer.
+</div>
+{{/forced}}
+<section class="panel max-w-lg">
+  <h2 class="panel-title">Changer mon mot de passe</h2>
+  <form id="pwd" class="panel-body space-y-4">
+    <div><label class="label" for="current_password">Mot de passe actuel <span class="text-brique">*</span></label><input type="password" class="field" id="current_password" name="current_password" required autocomplete="current-password"></div>
+    <div>
+      <label class="label" for="new_password">Nouveau mot de passe <span class="text-brique">*</span></label>
+      <input type="password" class="field" id="new_password" name="new_password" required autocomplete="new-password">
+      <p class="mt-1 text-xs text-slate-500">10 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</p>
+    </div>
+    <div><label class="label" for="confirm">Confirmer <span class="text-brique">*</span></label><input type="password" class="field" id="confirm" name="confirm" required autocomplete="new-password"></div>
+    <div id="err"></div>
+    <button class="btn-primary">{{#ic}}ShieldCheck{{/ic}} Mettre à jour</button>
+  </form>
+</section>

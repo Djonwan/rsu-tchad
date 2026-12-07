@@ -1,0 +1,52 @@
+<!--
+  DÉTAIL D'UNE ACTIVITÉ
+  Données : a (activité : title, kind_label, summary, description, date, end_date, location, province, cover_src, photos), place, crumbs
+-->
+<section class="bg-nuit">
+  <div class="container-site pb-14 pt-10">
+    {{> breadcrumbs}}
+    <h1 class="mt-5 max-w-4xl font-serif text-3xl font-semibold leading-tight text-white md:text-5xl">{{a.title}}</h1>
+    <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/80">
+      <span class="flex items-center gap-2">{{#ic}}Tag h-4 w-4 text-soleil{{/ic}}{{a.kind_label}}</span>
+      <span class="flex items-center gap-2">{{#ic}}CalendarDays h-4 w-4 text-soleil{{/ic}}{{#fmt_date}}{{a.date}}{{/fmt_date}}{{#a.end_date}} – {{#fmt_date}}{{a.end_date}}{{/fmt_date}}{{/a.end_date}}</span>
+      {{#place}}<span class="flex items-center gap-2">{{#ic}}MapPin h-4 w-4 text-soleil{{/ic}}{{place}}</span>{{/place}}
+    </div>
+  </div>
+</section>
+
+<div class="container-site -mt-1">
+  {{#img}}{{a.cover_src}}|{{a.cover_alt}}|aspect-[21/9] w-full rounded-b-2xl|1800|eager{{/img}}
+</div>
+
+<article class="container-site grid gap-12 py-14 lg:grid-cols-[1fr_320px]">
+  <div>
+    {{#a.summary}}<p class="font-serif text-xl leading-relaxed text-nuit">{{a.summary}}</p>{{/a.summary}}
+    <div class="rich mt-6">{{{a.description}}}</div>
+
+    {{#photos.length}}
+    <div class="mt-12">
+      <h2 class="font-serif text-2xl font-semibold text-nuit">En images</h2>
+      <div class="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
+        {{#photos}}
+        <button data-photo="{{index}}" class="group overflow-hidden rounded-lg" aria-label="Agrandir : {{caption}}">
+          {{#img}}{{image}}|{{caption}}|aspect-square w-full transition duration-500 group-hover:scale-105|600{{/img}}
+        </button>
+        {{/photos}}
+      </div>
+    </div>
+    {{/photos.length}}
+  </div>
+
+  <aside class="space-y-6">
+    <div class="card p-6">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">En résumé</h2>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div><dt class="text-slate-500">Type</dt><dd class="font-medium text-nuit">{{a.kind_label}}</dd></div>
+        <div><dt class="text-slate-500">Date</dt><dd class="font-medium text-nuit">{{#fmt_date}}{{a.date}}{{/fmt_date}}</dd></div>
+        {{#a.location}}<div><dt class="text-slate-500">Lieu</dt><dd class="font-medium text-nuit">{{a.location}}</dd></div>{{/a.location}}
+        {{#a.province}}<div><dt class="text-slate-500">Province</dt><dd class="font-medium text-nuit">{{a.province}}</dd></div>{{/a.province}}
+      </dl>
+    </div>
+    <a href="/activites" class="btn-outline w-full">{{#ic}}ArrowLeft{{/ic}} Toutes les activités</a>
+  </aside>
+</article>

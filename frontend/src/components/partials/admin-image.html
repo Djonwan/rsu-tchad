@@ -1,0 +1,20 @@
+<!--
+  Sélecteur d'image avec aperçu (téléversement ou adresse en ligne).
+  Données : pick = {id, label, withExternal, external}. Le comportement est branché par imageInput() dans kit.ts.
+-->
+<div id="{{pick.id}}">
+  {{#pick.label}}<p class="label">{{pick.label}}</p>{{/pick.label}}
+  <div class="overflow-hidden rounded-lg border border-dashed border-slate-300 bg-slate-50">
+    <div class="preview relative"></div>
+    <label class="flex cursor-pointer items-center justify-center gap-2 border-t border-slate-200 bg-white px-3 py-2 text-sm font-medium text-royal hover:bg-royal-50">
+      {{#ic}}ImagePlus{{/ic}} <span class="lbl">Téléverser</span> (JPG, PNG, WEBP)
+      <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    </label>
+  </div>
+  {{#pick.withExternal}}
+  <details class="mt-2 text-xs text-slate-500">
+    <summary class="cursor-pointer">ou utiliser une image en ligne (URL)</summary>
+    <input class="field ext mt-2" placeholder="https://…" value="{{pick.external}}">
+  </details>
+  {{/pick.withExternal}}
+</div>

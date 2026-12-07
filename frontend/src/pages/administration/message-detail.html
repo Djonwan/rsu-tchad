@@ -1,0 +1,27 @@
+<!-- Détail d'un message. Données : m (name, organisation, email, phone, subject_label, message, status, status_label, internal_note, processed_*), mailSubject -->
+<section class="panel"><div class="panel-body">
+  <div class="flex flex-wrap items-start justify-between gap-4 border-b pb-5">
+    <div>
+      <h2 class="text-lg font-semibold text-nuit">{{m.name}}</h2>
+      <p class="text-sm text-slate-500">{{m.organisation}}</p>
+      <div class="mt-2 flex flex-wrap gap-4 text-sm">
+        <a href="mailto:{{m.email}}" class="flex items-center gap-1.5 text-royal hover:underline">{{#ic}}Mail{{/ic}}{{m.email}}</a>
+        {{#m.phone}}<a href="tel:{{m.phone}}" class="flex items-center gap-1.5 text-royal">{{#ic}}Phone{{/ic}}{{m.phone}}</a>{{/m.phone}}
+      </div>
+    </div>
+    <div class="text-right">
+      <span class="badge badge-{{m.status}}">{{m.status_label}}</span>
+      <p class="mt-1 text-xs text-slate-500">Reçu le {{#fmt_datetime}}{{m.created_at}}{{/fmt_datetime}}</p>
+    </div>
+  </div>
+  <p class="mt-5 text-xs font-semibold uppercase text-slate-500">{{m.subject_label}}</p>
+  <p class="mt-2 whitespace-pre-line leading-relaxed text-slate-800">{{m.message}}</p>
+  {{#m.processed_at}}<p class="mt-4 text-xs text-slate-500">Traité par {{m.processed_by_name}} le {{#fmt_datetime}}{{m.processed_at}}{{/fmt_datetime}}</p>{{/m.processed_at}}
+  <div class="mt-6"><label class="label" for="note">Note interne (suivi)</label><textarea id="note" class="field" rows="3">{{m.internal_note}}</textarea></div>
+  <div class="mt-6 flex flex-wrap gap-2">
+    <a href="mailto:{{m.email}}?subject={{mailSubject}}" class="btn-primary">{{#ic}}Reply{{/ic}} Répondre par courriel</a>
+    {{^isProcessed}}<button data-set="processed" class="btn-outline">{{#ic}}CheckCircle2{{/ic}} Marquer comme traité</button>{{/isProcessed}}
+    {{^isArchived}}<button data-set="archived" class="btn-outline">{{#ic}}Archive{{/ic}} Archiver</button>{{/isArchived}}
+    <button data-delete class="btn ml-auto text-brique hover:bg-red-50">{{#ic}}Trash2{{/ic}} Supprimer</button>
+  </div>
+</div></section>

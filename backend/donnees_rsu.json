@@ -1,0 +1,1629 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$8b9Y6J3gkomyMIvOXEv6lx$Cx8PJlk6KKyvZSkEt/4l47a89BgtOd5CAFTwVC6pFcY=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "djongwang",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-02T14:14:19.421Z",
+    "email": "djongwangpaklam@gmail.com",
+    "role": "superadmin",
+    "job_title": "",
+    "failed_login_count": 0,
+    "locked_until": null,
+    "must_change_password": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.973Z",
+    "updated_at": "2026-12-02T14:12:51.973Z",
+    "name": "Institutionnel",
+    "slug": "institutionnel",
+    "description": "",
+    "order": 0
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.976Z",
+    "updated_at": "2026-12-02T14:12:51.976Z",
+    "name": "Opérations",
+    "slug": "operations",
+    "description": "",
+    "order": 1
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.977Z",
+    "updated_at": "2026-12-02T14:12:51.977Z",
+    "name": "Méthodologie",
+    "slug": "methodologie",
+    "description": "",
+    "order": 2
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.978Z",
+    "updated_at": "2026-12-02T14:12:51.978Z",
+    "name": "Partenariats",
+    "slug": "partenariats",
+    "description": "",
+    "order": 3
+  }
+},
+{
+  "model": "articles.category",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.979Z",
+    "updated_at": "2026-12-02T14:12:51.979Z",
+    "name": "Communiqués",
+    "slug": "communiques",
+    "description": "",
+    "order": 4
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.996Z",
+    "updated_at": "2026-12-02T14:12:51.996Z",
+    "title": "Le fonctionnement du RSU et le processus d'enregistrement des ménages présentés à N'Djamena",
+    "slug": "le-fonctionnement-du-rsu-et-le-processus-denregistrement-des-menages-presentes-a-ndjamena",
+    "status": "published",
+    "publish_at": "2026-11-24T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "excerpt": "L'INSEED a présenté la méthodologie de collecte du RSU, l'apport du RGPH-3, la configuration institutionnelle et les défis à relever.",
+    "content": "<p>En novembre 2026, l'Unité de gestion du Registre Social Unifié (UGRSU) de l'INSEED a présenté à N'Djamena le fonctionnement du registre et le processus d'enregistrement des ménages.</p><h2>Une collecte en trois phases</h2><p>La base du RSU est alimentée par une démarche en trois temps : la <strong>cartographie</strong>, pour repérer toutes les localités de la zone d'intervention ; la <strong>collecte</strong>, qui comprend le recrutement, la formation et l'enquête sur tablette ; et le <strong>traitement</strong>, qui permet d'apurer les données et de calculer le score PMT.</p><h2>Une sensibilisation à chaque étape</h2><p>Les autorités administratives sont informées par courrier officiel avant le terrain, puis les équipes informent les autorités locales jusqu'au niveau du village pendant la collecte. La présentation de la liste des bénéficiaires aux communautés relève du partenaire qui met en œuvre le programme.</p><blockquote>Être enregistré dans le RSU ne signifie pas être bénéficiaire d'un programme : chaque programme fixe ses propres critères.</blockquote>",
+    "category": 1,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1642929295388-81948818c28f?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Agente travaillant sur une tablette",
+    "cover_credit": "Photo d'illustration — Unsplash",
+    "featured": true,
+    "views": 0
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.997Z",
+    "updated_at": "2026-12-02T14:12:51.997Z",
+    "title": "Couverture, financement, interopérabilité : les priorités pour consolider le registre",
+    "slug": "couverture-financement-interoperabilite-les-priorites-pour-consolider-le-registre",
+    "status": "published",
+    "publish_at": "2026-11-26T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "excerpt": "Avec environ 20 % des ménages enrôlés, le RSU doit étendre sa couverture et actualiser ses données. Six actions sont envisagées.",
+    "content": "<p>Seuls 20 % environ des ménages sont aujourd'hui enrôlés dans le RSU, et une partie des données a plus de quatre ans. Le registre ne dispose pas encore de ligne dédiée dans le budget de l'État ni d'un plan de collecte qui lui soit propre.</p><h2>Six actions à engager</h2><ol><li><strong>Plan de collecte :</strong> finaliser un plan propre au RSU, lié à un plan national d'assistance sociale.</li><li><strong>Financement pérenne :</strong> mobiliser l'État et les partenaires pour des collectes périodiques.</li><li><strong>SIG interopérable :</strong> connecter le RSU aux bases de données des partenaires.</li><li><strong>Matériel :</strong> renforcer l'équipement pour les opérations d'envergure ou d'urgence.</li><li><strong>Identification :</strong> travailler avec l'ANATS sur l'identification physique des personnes.</li><li><strong>Appropriation :</strong> associer l'UGRSU aux collectes conduites par les partenaires.</li></ol>",
+    "category": 1,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1728135020024-b617b9f96394?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Enfants dans un village",
+    "cover_credit": "Photo d'illustration — Unsplash",
+    "featured": false,
+    "views": 0
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.997Z",
+    "updated_at": "2026-12-02T14:12:51.997Z",
+    "title": "Le RGPH-3, socle de l'actualisation du Registre Social Unifié",
+    "slug": "le-rgph-3-socle-de-lactualisation-du-registre-social-unifie",
+    "status": "published",
+    "publish_at": "2026-11-20T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "excerpt": "Le fichier des villages du RGPH-3 remplace celui de 2009 et un extrait des données du recensement servira à actualiser le registre.",
+    "content": "<p>Le troisième Recensement Général de la Population et de l'Habitat (RGPH-3) change la manière dont le RSU sera actualisé. Le fichier des villages du RGPH-3 remplace désormais celui du RGPH-2 de 2009 pour la cartographie des zones d'intervention.</p><p>Le RSU n'accède qu'à un extrait du recensement : les variables nécessaires au calcul du PMT et les informations d'identification des ménages (localisation, contacts, coordonnées GPS).</p><h2>Deux périodes</h2><ul><li><strong>Jusqu'en août 2027 :</strong> toute demande de données donne lieu à une mise à jour sur le terrain avant le calcul du PMT.</li><li><strong>Après août 2027 :</strong> les ménages recensés seront actualisés avec une partie du questionnaire harmonisé, les ménages non recensés enquêtés avec le questionnaire complet, en intégrant les chocs subis et les aides reçues.</li></ul>",
+    "category": 3,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1759217801409-f95619d6c1e2?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Habitations traditionnelles dans un paysage sahélien",
+    "cover_credit": "Photo d'illustration — Unsplash",
+    "featured": false,
+    "views": 0
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.998Z",
+    "updated_at": "2026-12-02T14:12:51.998Z",
+    "title": "Stratégie de déploiement : la commune retenue comme niveau d'enrôlement",
+    "slug": "strategie-de-deploiement-la-commune-retenue-comme-niveau-denrolement",
+    "status": "published",
+    "publish_at": "2025-03-14T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "excerpt": "Le projet de stratégie amendé propose de prioriser les communes selon la pauvreté, la vulnérabilité et l'exposition aux chocs.",
+    "content": "<p>Le projet de stratégie de déploiement du RSU, amendé le 14 mars 2025, vise à étendre progressivement la couverture du registre en commençant par les zones les plus vulnérables, jusqu'au recensement complet des ménages.</p><p>Le niveau <strong>communal</strong> est retenu comme niveau de déploiement : il offre un équilibre entre faisabilité et maîtrise des coûts d'une collecte exhaustive.</p><h2>Court et long terme</h2><p>À court terme, l'enrôlement se concentre sur les communes les plus touchées par l'insécurité alimentaire au sens du Cadre Harmonisé. À long terme, les communes seront classées selon trois critères : pauvreté, vulnérabilité démographique (réfugiés, déplacés, personnes handicapées ou âgées dépendantes, enfants non scolarisés) et exposition aux chocs.</p>",
+    "category": 3,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1781292428373-414712cb444a?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Zébus près d'un village",
+    "cover_credit": "Photo d'illustration — Unsplash",
+    "featured": false,
+    "views": 0
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.999Z",
+    "updated_at": "2026-12-02T14:12:51.999Z",
+    "title": "Le Manuel du RSU révisé pour harmoniser les pratiques de tous les acteurs",
+    "slug": "le-manuel-du-rsu-revise-pour-harmoniser-les-pratiques-de-tous-les-acteurs",
+    "status": "published",
+    "publish_at": "2025-04-03T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "excerpt": "Le manuel décrit l'ensemble des processus, de l'enregistrement des ménages à l'utilisation des données par les programmes sociaux.",
+    "content": "<p>L'Unité de gestion du RSU a finalisé la révision initiale du Manuel du Registre Social Unifié. Le document décrit les processus, procédures et étapes nécessaires à la construction, à l'opérationnalisation et à l'optimisation du registre.</p><p>Il sert à la fois d'outil de gestion, de référentiel commun pour que les intervenants agissent selon les mêmes normes, et de guide de travail pour l'UGRSU. Le manuel sera revu régulièrement pour intégrer les retours d'expérience.</p>",
+    "category": 5,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1726690323438-addd828bbccb?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Travail de bureau",
+    "cover_credit": "Photo d'illustration — Unsplash",
+    "featured": false,
+    "views": 0
+  }
+},
+{
+  "model": "articles.article",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.999Z",
+    "updated_at": "2026-12-02T14:12:51.999Z",
+    "title": "Le RSU s'étend au Kanem, au Barh El Gazal et à N'Djamena",
+    "slug": "le-rsu-setend-au-kanem-au-barh-el-gazal-et-a-ndjamena",
+    "status": "published",
+    "publish_at": "2025-12-15T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "excerpt": "Avec l'appui de l'UNICEF et du PAM, puis de la CNAS, du PARCA et du PRAPS, l'enrôlement a été étendu à de nouvelles zones.",
+    "content": "<p>Sur la période 2024-2025, le RSU a été étendu au Kanem, au Barh El Gazal et à N'Djamena avec l'appui de l'UNICEF et du PAM. La CNAS, le PARCA et le PRAPS ont également contribué à l'extension du registre dans plusieurs communes.</p><p>Ces opérations s'appuient sur le questionnaire harmonisé et les coefficients du PMT mis à jour en 2024 avec les partenaires. Une réflexion est par ailleurs engagée sur un identifiant social unique.</p>",
+    "category": 4,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1785355805928-07e2b0d58ff3?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Femmes et enfants réunis en plein air",
+    "cover_credit": "Photo d'illustration — Unsplash",
+    "featured": false,
+    "views": 0
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.959Z",
+    "updated_at": "2026-12-02T14:12:51.959Z",
+    "slug": "accueil",
+    "title": "Registre Social Unifié du Tchad",
+    "subtitle": "Mieux connaître les ménages pauvres et vulnérables pour que l'aide parvienne à ceux qui en ont le plus besoin.",
+    "content": "<p>Le Registre Social Unifié (RSU) est un système d'information national qui recense les ménages tchadiens et identifie les ménages pauvres et très pauvres. Il sert de référence commune pour le ciblage, la planification et la coordination des programmes de protection sociale.</p>",
+    "sections": {
+      "hero_kicker": "INSEED · Protection sociale",
+      "intro_title": "Un outil commun pour toutes les interventions sociales ciblées",
+      "pillars": [
+        {
+          "title": "Identifier",
+          "text": "Recenser les ménages et caractériser les segments les plus pauvres de la population."
+        },
+        {
+          "title": "Cibler",
+          "text": "Appuyer les programmes sociaux dans la sélection objective et transparente de leurs bénéficiaires."
+        },
+        {
+          "title": "Coordonner",
+          "text": "Réduire les doublons et les lacunes entre programmes, et réagir plus vite en cas de crise."
+        }
+      ],
+      "process": [
+        {
+          "title": "Cartographie",
+          "text": "Repérage de toutes les localités de la zone d'intervention à partir du fichier des villages du RGPH-3."
+        },
+        {
+          "title": "Collecte",
+          "text": "Dénombrement puis enquête de chaque ménage sur tablette avec le questionnaire harmonisé."
+        },
+        {
+          "title": "Traitement",
+          "text": "Contrôles de cohérence, apurement des données et calcul du score PMT."
+        },
+        {
+          "title": "Mise à disposition",
+          "text": "Listes de ménages potentiellement éligibles transmises aux programmes selon leurs propres critères."
+        }
+      ],
+      "notice": "Être enregistré dans le RSU ne signifie pas que le ménage est ou sera bénéficiaire d'un programme : ce sont les programmes qui fixent leurs critères d'éligibilité."
+    },
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1781427012209-7667265cf769?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "Portail officiel du Registre Social Unifié du Tchad (INSEED) : missions, activités, actualités et publications.",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.960Z",
+    "updated_at": "2026-12-02T14:12:51.960Z",
+    "slug": "a-propos",
+    "title": "À propos du RSU",
+    "subtitle": "Un instrument national de la Stratégie Nationale de Protection Sociale, ancré à l'INSEED depuis 2019.",
+    "content": "<p>Le Registre Social Unifié (RSU) constitue un outil essentiel de la lutte contre la pauvreté et de l'amélioration des conditions de vie des ménages pauvres et vulnérables au Tchad. Il s'agit d'un système d'information qui permet de recenser les ménages tchadiens et d'identifier les ménages pauvres et très pauvres pouvant servir à toutes les interventions sociales ciblées.</p>",
+    "sections": {
+      "context": "<p>La lutte contre la pauvreté et la vulnérabilité est un enjeu majeur du développement du Tchad. Avec sa première Stratégie Nationale de Protection Sociale (SNPS), adoptée en juillet 2015, le Gouvernement a placé la protection sociale au cœur de ses politiques. La SNPS porte une vision claire : à l'horizon 2030, toute personne résidant au Tchad doit mener une vie décente et digne, fondée sur des principes d'équité et de justice sociale.</p>",
+      "why": [
+        "Les ressources disponibles pour l'aide sociale sont limitées et doivent atteindre en priorité les ménages les plus nécessiteux.",
+        "Chaque programme collectait jusque-là ses propres données, avec des coûts élevés et des doublons.",
+        "Un standard national de mesure de la pauvreté évite la subjectivité et les risques de favoritisme.",
+        "Les ménages pauvres sont les plus exposés aux chocs : disposer de données à jour permet de leur porter secours rapidement."
+      ],
+      "mission": "Optimiser la coordination des programmes de protection sociale et lutter contre la pauvreté, en renforçant les liens entre programmes afin de réduire les duplications et les lacunes, tout en maximisant l'inclusion des personnes pauvres ou vulnérables.",
+      "vision": "Une base de données centralisée, dynamique et à jour regroupant les informations socio-économiques des ménages tchadiens, capable d'interagir avec d'autres systèmes pour faciliter la conception, la mise en œuvre et le suivi des programmes de protection sociale.",
+      "role": [
+        {
+          "title": "Référence nationale",
+          "text": "Un standard commun de ciblage pour l'État, les partenaires techniques et financiers et les ONG."
+        },
+        {
+          "title": "Instrument transversal",
+          "text": "Éducation, santé, nutrition, sécurité alimentaire : chaque programme applique ses propres filtres à une base unique."
+        },
+        {
+          "title": "Protection sociale adaptative",
+          "text": "Une réponse plus rapide aux chocs climatiques, sanitaires ou liés aux déplacements de populations."
+        }
+      ],
+      "timeline": [
+        {
+          "year": "2015",
+          "text": "Adoption de la première SNPS et décision de créer un Registre Social Unifié."
+        },
+        {
+          "year": "2016",
+          "text": "Lancement du programme de filets sociaux appuyé par la Banque mondiale ; le RSU est rattaché à la Cellule des Filets Sociaux (CFS)."
+        },
+        {
+          "year": "2017",
+          "text": "Arrêté n°038 du 23 septembre 2017 : le questionnaire harmonisé devient obligatoire pour la collecte de données sur les ménages."
+        },
+        {
+          "year": "2018",
+          "text": "Élaboration d'un premier manuel de procédures opérationnelles du registre."
+        },
+        {
+          "year": "2019",
+          "text": "Arrêté n°010 du 10 février 2019 : création de l'Unité de gestion du RSU au sein de l'INSEED."
+        },
+        {
+          "year": "2024",
+          "text": "Mise à jour du questionnaire harmonisé et des coefficients du PMT avec les partenaires."
+        },
+        {
+          "year": "2025",
+          "text": "Révision du Manuel du RSU et élaboration d'un projet de stratégie de déploiement national."
+        }
+      ],
+      "anchoring": "<p>Le RSU a été transféré à l'INSEED par l'arrêté n°010/PR/MEPD/SE/DG/INSEED/2019 du 10 février 2019, qui crée l'Unité de gestion du Registre Social Unifié (UGRSU). Ce choix repose sur les compétences techniques de l'Institut dans la gestion et l'exploitation de grandes bases de données, et sur sa neutralité vis-à-vis des programmes sociaux.</p><p>Le dispositif est organisé autour d'une coordination générale, d'une équipe technique, d'une supervision permanente, d'un suivi de la qualité et d'équipes de terrain.</p>"
+    },
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1785355805901-36633b1ad494?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.960Z",
+    "updated_at": "2026-12-02T14:12:51.960Z",
+    "slug": "objectifs",
+    "title": "Objectifs et méthode",
+    "subtitle": "Répertorier de façon objective les ménages vivant dans l'extrême pauvreté pour un accès équitable et transparent aux programmes sociaux.",
+    "content": "<p>L'objectif global du RSU est de répertorier, de façon objective, les ménages vivant dans l'extrême pauvreté au Tchad, pour leur permettre d'accéder de façon équitable et transparente à des programmes de protection sociale.</p>",
+    "sections": {
+      "specific": [
+        "Identifier et caractériser les segments les plus pauvres de la population.",
+        "Appuyer les programmes sociaux dans la sélection de leurs bénéficiaires.",
+        "Servir d'outil de planification pour les politiques de soutien aux ménages pauvres.",
+        "Réduire les coûts liés au ciblage et à la sélection des bénéficiaires.",
+        "Faciliter la mise en œuvre rapide de programmes de protection sociale adaptative."
+      ],
+      "principles": [
+        {
+          "title": "Une définition nationale de la pauvreté",
+          "text": "Le RSU s'appuie sur le seuil de pauvreté estimé par l'ECOSIT, fondé sur un besoin de 2 400 kcal par jour et par adulte, soit 237 942 FCFA par an et par personne."
+        },
+        {
+          "title": "Une méthode harmonisée",
+          "text": "Un questionnaire harmonisé, obligatoire depuis 2017 pour tous les acteurs qui collectent des données sur les ménages dans le domaine social."
+        },
+        {
+          "title": "Le test multidimensionnel des moyens d'existence (PMT)",
+          "text": "Un nombre restreint de caractéristiques faciles à vérifier (logement, biens, composition du ménage…) permet d'estimer le niveau de vie et de classer les ménages."
+        },
+        {
+          "title": "Un système d'information",
+          "text": "Stockage, mise à jour, filtrage et production de statistiques au service de tous les programmes sociaux."
+        }
+      ],
+      "pmt_steps": [
+        {
+          "title": "Contrôles de cohérence",
+          "text": "Exhaustivité et cohérence des données vérifiées dès la saisie sur tablette puis lors de l'apurement."
+        },
+        {
+          "title": "Préparation des variables",
+          "text": "Recodage et regroupement des modalités pour disposer de variables fiables et comparables."
+        },
+        {
+          "title": "Calcul du score",
+          "text": "Un score est calculé pour chaque ménage à partir des coefficients estimés sur les données de l'ECOSIT."
+        },
+        {
+          "title": "Classement",
+          "text": "Les ménages sont classés selon leur score ; les erreurs d'inclusion et d'exclusion sont mesurées."
+        }
+      ],
+      "deployment": "<p>Le projet de stratégie de déploiement retient la <strong>commune</strong> comme niveau de déploiement, pour concilier exhaustivité et maîtrise des coûts. À court terme, la priorité va aux communes les plus touchées par l'insécurité alimentaire selon le Cadre Harmonisé ; à long terme, les communes seront classées selon la pauvreté, la vulnérabilité et l'exposition aux chocs, grâce aux données du RGPH-3 et de l'ECOSIT.</p>"
+    },
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1603703182693-51a19941fa59?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.961Z",
+    "updated_at": "2026-12-02T14:12:51.961Z",
+    "slug": "activites",
+    "title": "Nos activités",
+    "subtitle": "Missions de terrain, enrôlement, formations, ateliers et sensibilisation : le RSU en action.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1785355805928-07e2b0d58ff3?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.963Z",
+    "updated_at": "2026-12-02T14:12:51.963Z",
+    "slug": "actualites",
+    "title": "Actualités",
+    "subtitle": "Informations, communiqués et temps forts du Registre Social Unifié.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1734255026082-82fdc81991f0?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.964Z",
+    "updated_at": "2026-12-02T14:12:51.964Z",
+    "slug": "publications",
+    "title": "Publications et documentation",
+    "subtitle": "Rapports, notes techniques, textes de référence et supports de sensibilisation.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1726690323438-addd828bbccb?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.964Z",
+    "updated_at": "2026-12-02T14:12:51.964Z",
+    "slug": "partenaires",
+    "title": "Partenaires",
+    "subtitle": "Les institutions et partenaires associés à la mise en œuvre du RSU.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1785355805901-36633b1ad494?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.965Z",
+    "updated_at": "2026-12-02T14:12:51.965Z",
+    "slug": "galerie",
+    "title": "Galerie multimédia",
+    "subtitle": "Photographies, reportages et vidéos institutionnelles.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1759217801409-f95619d6c1e2?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.966Z",
+    "updated_at": "2026-12-02T14:12:51.966Z",
+    "slug": "faq",
+    "title": "Questions fréquentes",
+    "subtitle": "Les réponses aux questions les plus courantes sur le Registre Social Unifié.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1575486683395-3dd805874474?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.page",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.966Z",
+    "updated_at": "2026-12-02T14:12:51.966Z",
+    "slug": "contact",
+    "title": "Nous contacter",
+    "subtitle": "L'Unité de gestion du RSU répond aux citoyens, partenaires, médias et chercheurs.",
+    "content": "",
+    "sections": {},
+    "hero_image": "",
+    "hero_external": "https://images.unsplash.com/photo-1676034625780-f662d34ac673?auto=format&fit=crop&w=2000&q=80",
+    "seo_title": "",
+    "seo_description": "",
+    "updated_by": null
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.007Z",
+    "updated_at": "2026-12-02T14:12:52.007Z",
+    "question": "Qu'est-ce que le Registre Social Unifié (RSU) ?",
+    "answer": "<p>C'est un système d'information national qui recense les ménages tchadiens et identifie les ménages pauvres et très pauvres. Il sert de référence commune aux programmes de protection sociale pour cibler leurs interventions.</p>",
+    "category": "Le RSU",
+    "order": 0,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.007Z",
+    "updated_at": "2026-12-02T14:12:52.007Z",
+    "question": "Pourquoi le RSU a-t-il été créé ?",
+    "answer": "<p>Pour que les aides sociales, dont les ressources sont limitées, parviennent aux ménages qui en ont le plus besoin, sur la base de critères objectifs et nationaux, et pour éviter que chaque programme ne refasse ses propres enquêtes.</p>",
+    "category": "Le RSU",
+    "order": 1,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.008Z",
+    "updated_at": "2026-12-02T14:12:52.008Z",
+    "question": "Qui gère le RSU ?",
+    "answer": "<p>Le RSU est géré par l'Unité de gestion du Registre Social Unifié (UGRSU), créée au sein de l'INSEED par l'arrêté n°010 du 10 février 2019.</p>",
+    "category": "Le RSU",
+    "order": 2,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.008Z",
+    "updated_at": "2026-12-02T14:12:52.008Z",
+    "question": "À quoi servent les informations collectées ?",
+    "answer": "<p>Elles permettent de calculer un score de niveau de vie (PMT) pour chaque ménage, de produire des statistiques et de transmettre aux programmes sociaux des listes de ménages potentiellement éligibles selon leurs propres critères.</p>",
+    "category": "Les données",
+    "order": 3,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.008Z",
+    "updated_at": "2026-12-02T14:12:52.008Z",
+    "question": "Mes données personnelles sont-elles publiées sur ce site ?",
+    "answer": "<p>Non. Ce portail est un site d'information institutionnelle. Il n'a pas accès à la base opérationnelle du registre et ne publie aucune donnée individuelle de ménage ou de bénéficiaire.</p>",
+    "category": "Les données",
+    "order": 4,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.008Z",
+    "updated_at": "2026-12-02T14:12:52.008Z",
+    "question": "Être enregistré dans le RSU donne-t-il droit à une aide ?",
+    "answer": "<p>Non. L'enregistrement ne signifie pas qu'un ménage est ou sera bénéficiaire d'un programme. Ce sont les programmes sociaux qui définissent leurs critères d'éligibilité et qui sélectionnent leurs bénéficiaires.</p>",
+    "category": "L'enregistrement",
+    "order": 5,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.009Z",
+    "updated_at": "2026-12-02T14:12:52.009Z",
+    "question": "Comment les ménages sont-ils enregistrés ?",
+    "answer": "<p>Après information des autorités locales, des enquêteurs formés réalisent un dénombrement puis administrent le questionnaire harmonisé à chaque ménage des localités retenues, sur tablette.</p>",
+    "category": "L'enregistrement",
+    "order": 6,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.009Z",
+    "updated_at": "2026-12-02T14:12:52.009Z",
+    "question": "Quel est le rôle du RSU dans la protection sociale ?",
+    "answer": "<p>Le RSU est un instrument transversal de la Stratégie Nationale de Protection Sociale : il permet de coordonner les programmes, de réduire les doublons et de réagir plus rapidement en cas de choc.</p>",
+    "category": "Protection sociale",
+    "order": 7,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.faq",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.009Z",
+    "updated_at": "2026-12-02T14:12:52.009Z",
+    "question": "Comment obtenir des informations officielles ?",
+    "answer": "<p>Consultez les rubriques Actualités et Publications de ce portail ou écrivez à l'Unité de gestion du RSU via le formulaire de la page Contact.</p>",
+    "category": "Contact",
+    "order": 8,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.keyfigure",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.967Z",
+    "updated_at": "2026-12-02T14:12:51.967Z",
+    "value": "2015",
+    "label": "Création du registre",
+    "description": "Décidée avec la première Stratégie Nationale de Protection Sociale.",
+    "source": "Manuel du RSU, 2025",
+    "order": 0,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.keyfigure",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.967Z",
+    "updated_at": "2026-12-02T14:12:51.967Z",
+    "value": "2019",
+    "label": "Ancrage à l'INSEED",
+    "description": "Unité de gestion créée par l'arrêté n°010 du 10 février 2019.",
+    "source": "Arrêté n°010/PR/MEPD/SE/DG/INSEED/2019",
+    "order": 1,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.keyfigure",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.967Z",
+    "updated_at": "2026-12-02T14:12:51.967Z",
+    "value": "20 %",
+    "label": "des ménages enrôlés",
+    "description": "Part estimée des ménages du pays déjà enregistrés dans le RSU.",
+    "source": "UGRSU, novembre 2026",
+    "order": 2,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.keyfigure",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.967Z",
+    "updated_at": "2026-12-02T14:12:51.967Z",
+    "value": "652 FCFA",
+    "label": "seuil de pauvreté journalier",
+    "description": "Par personne et par jour, soit 237 942 FCFA par an (ECOSIT).",
+    "source": "Manuel du RSU, 2025",
+    "order": 3,
+    "is_published": true
+  }
+},
+{
+  "model": "pages.sitesettings",
+  "pk": 1,
+  "fields": {
+    "address": "Institut National de la Statistique, des Études Économiques et Démographiques (INSEED), N'Djamena, Tchad",
+    "po_box": "",
+    "email": "contact@rsu.td",
+    "phone": "",
+    "toll_free": "",
+    "opening_hours": "Lundi – vendredi, 7h30 – 15h30",
+    "latitude": "12.106700",
+    "longitude": "15.044400",
+    "facebook": "",
+    "x_twitter": "",
+    "linkedin": "",
+    "youtube": "",
+    "inseed_website": "https://www.inseed.td",
+    "message_author": "Unité de gestion du RSU",
+    "message_role": "INSEED — Registre Social Unifié",
+    "message_text": "<p>Le Registre Social Unifié est un bien public au service de tous les acteurs de la protection sociale. Il permet à l'État et à ses partenaires de mieux connaître les ménages pauvres et vulnérables afin que l'aide parvienne à ceux qui en ont le plus besoin, de manière objective, équitable et transparente.</p><p>Ce portail rend compte de nos activités, de nos méthodes et de l'avancement du déploiement du registre sur l'ensemble du territoire national.</p>",
+    "message_photo": "",
+    "announcement": "",
+    "updated_at": "2026-12-02T14:12:51.957Z"
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 1,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/",
+    "views": 7,
+    "sessions": 2
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 2,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/a-propos",
+    "views": 2,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 3,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/objectifs",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 4,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/partenaires",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 5,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/activites",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 6,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/publications",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 7,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/galerie",
+    "views": 2,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 8,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/faq",
+    "views": 2,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 9,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/contact",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 10,
+  "fields": {
+    "date": "2026-12-02",
+    "path": "/galerie/vie-des-communautes",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 11,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/",
+    "views": 32,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 12,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/actualites",
+    "views": 6,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 13,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/publications",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 14,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/partenaires",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 15,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/faq",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 16,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/galerie",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "pages.visitstat",
+  "pk": 17,
+  "fields": {
+    "date": "2026-12-03",
+    "path": "/admin",
+    "views": 1,
+    "sessions": 0
+  }
+},
+{
+  "model": "activities.activity",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.000Z",
+    "updated_at": "2026-12-02T14:12:52.000Z",
+    "title": "Présentation du fonctionnement du RSU aux partenaires",
+    "slug": "presentation-du-fonctionnement-du-rsu-aux-partenaires",
+    "status": "published",
+    "publish_at": "2026-11-24T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "kind": "reunion",
+    "summary": "Séance d'information sur la méthodologie de collecte, l'apport du RGPH-3 et la configuration institutionnelle du RSU.",
+    "description": "<p>Séance d'information sur la méthodologie de collecte, l'apport du RGPH-3 et la configuration institutionnelle du RSU.</p>",
+    "date": "2026-11-24",
+    "end_date": null,
+    "location": "N'Djamena",
+    "province": "N'Djamena",
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1726690323438-addd828bbccb?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Présentation du fonctionnement du RSU aux partenaires"
+  }
+},
+{
+  "model": "activities.activity",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.001Z",
+    "updated_at": "2026-12-02T14:12:52.001Z",
+    "title": "Cartographie des localités de la zone d'intervention",
+    "slug": "cartographie-des-localites-de-la-zone-dintervention",
+    "status": "published",
+    "publish_at": "2025-10-06T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "kind": "mission",
+    "summary": "Relevé des coordonnées GPS, des contacts des chefs de village et du nombre estimé de ménages dans chaque localité.",
+    "description": "<p>Relevé des coordonnées GPS, des contacts des chefs de village et du nombre estimé de ménages dans chaque localité.</p>",
+    "date": "2025-10-06",
+    "end_date": null,
+    "location": "Zone d'intervention PARCA",
+    "province": "",
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1759217801409-f95619d6c1e2?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Cartographie des localités de la zone d'intervention"
+  }
+},
+{
+  "model": "activities.activity",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.001Z",
+    "updated_at": "2026-12-02T14:12:52.001Z",
+    "title": "Formation des enquêteurs au questionnaire harmonisé",
+    "slug": "formation-des-enqueteurs-au-questionnaire-harmonise",
+    "status": "published",
+    "publish_at": "2025-09-15T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "kind": "formation",
+    "summary": "Questionnaire ménage, fiche de dénombrement et questionnaire communautaire, avec mise en pratique sur tablette (CAPI).",
+    "description": "<p>Questionnaire ménage, fiche de dénombrement et questionnaire communautaire, avec mise en pratique sur tablette (CAPI).</p>",
+    "date": "2025-09-15",
+    "end_date": null,
+    "location": "N'Djamena",
+    "province": "N'Djamena",
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1642929295388-81948818c28f?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Formation des enquêteurs au questionnaire harmonisé"
+  }
+},
+{
+  "model": "activities.activity",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.002Z",
+    "updated_at": "2026-12-02T14:12:52.002Z",
+    "title": "Enrôlement des ménages au Kanem",
+    "slug": "enrolement-des-menages-au-kanem",
+    "status": "published",
+    "publish_at": "2025-05-12T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "kind": "enrolement",
+    "summary": "Dénombrement des ménages puis enquête exhaustive sur tablette dans les localités retenues, avec l'appui des partenaires.",
+    "description": "<p>Dénombrement des ménages puis enquête exhaustive sur tablette dans les localités retenues, avec l'appui des partenaires.</p>",
+    "date": "2025-05-12",
+    "end_date": null,
+    "location": "Mao",
+    "province": "Kanem",
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1781427012209-7667265cf769?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Enrôlement des ménages au Kanem"
+  }
+},
+{
+  "model": "activities.activity",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.002Z",
+    "updated_at": "2026-12-02T14:12:52.002Z",
+    "title": "Information des autorités locales avant la collecte",
+    "slug": "information-des-autorites-locales-avant-la-collecte",
+    "status": "published",
+    "publish_at": "2025-05-02T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "kind": "sensibilisation",
+    "summary": "Rencontres avec les autorités administratives et traditionnelles pour présenter les objectifs du RSU et le déroulement de l'enquête.",
+    "description": "<p>Rencontres avec les autorités administratives et traditionnelles pour présenter les objectifs du RSU et le déroulement de l'enquête.</p>",
+    "date": "2025-05-02",
+    "end_date": null,
+    "location": "Moussoro",
+    "province": "Barh El Gazal",
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1785355805901-36633b1ad494?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Information des autorités locales avant la collecte"
+  }
+},
+{
+  "model": "activities.activity",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.003Z",
+    "updated_at": "2026-12-02T14:12:52.003Z",
+    "title": "Atelier de révision du Manuel du RSU",
+    "slug": "atelier-de-revision-du-manuel-du-rsu",
+    "status": "published",
+    "publish_at": "2025-03-10T08:00:00Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "kind": "atelier",
+    "summary": "Revue des processus et procédures du registre avec les partenaires afin d'harmoniser les pratiques.",
+    "description": "<p>Revue des processus et procédures du registre avec les partenaires afin d'harmoniser les pratiques.</p>",
+    "date": "2025-03-10",
+    "end_date": null,
+    "location": "N'Djamena",
+    "province": "N'Djamena",
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1603703182693-51a19941fa59?auto=format&fit=crop&w=1600&q=80",
+    "cover_alt": "Atelier de révision du Manuel du RSU"
+  }
+},
+{
+  "model": "publications.publication",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.004Z",
+    "updated_at": "2026-12-02T14:12:52.004Z",
+    "title": "Manuel du Registre Social Unifié — révision initiale",
+    "slug": "manuel-du-registre-social-unifie-revision-initiale",
+    "status": "draft",
+    "publish_at": "2026-12-02T14:12:52.003Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "category": "reference",
+    "description": "Processus, procédures et étapes de construction et d'opérationnalisation du RSU.",
+    "date": "2025-04-03",
+    "file": "",
+    "file_size": 0,
+    "pages": null,
+    "cover": "",
+    "downloads": 0
+  }
+},
+{
+  "model": "publications.publication",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.005Z",
+    "updated_at": "2026-12-02T14:12:52.005Z",
+    "title": "Projet de stratégie de déploiement du RSU",
+    "slug": "projet-de-strategie-de-deploiement-du-rsu",
+    "status": "draft",
+    "publish_at": "2026-12-02T14:12:52.005Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "category": "rapport",
+    "description": "Critères objectifs et plan de déploiement progressif du registre au niveau communal.",
+    "date": "2025-03-14",
+    "file": "",
+    "file_size": 0,
+    "pages": null,
+    "cover": "",
+    "downloads": 0
+  }
+},
+{
+  "model": "publications.publication",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.006Z",
+    "updated_at": "2026-12-02T14:12:52.006Z",
+    "title": "Résumé méthodologique de l'approche PMT",
+    "slug": "resume-methodologique-de-lapproche-pmt",
+    "status": "draft",
+    "publish_at": "2026-12-02T14:12:52.005Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "category": "note-technique",
+    "description": "Principes du test des moyens d'existence, préparation des données et calcul des erreurs de ciblage.",
+    "date": "2025-03-01",
+    "file": "",
+    "file_size": 0,
+    "pages": null,
+    "cover": "",
+    "downloads": 0
+  }
+},
+{
+  "model": "publications.publication",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.006Z",
+    "updated_at": "2026-12-02T14:12:52.006Z",
+    "title": "Fonctionnement du RSU : processus d'enregistrement des ménages",
+    "slug": "fonctionnement-du-rsu-processus-denregistrement-des-menages",
+    "status": "draft",
+    "publish_at": "2026-12-02T14:12:52.006Z",
+    "seo_title": "",
+    "seo_description": "",
+    "created_by": null,
+    "updated_by": null,
+    "category": "presentation",
+    "description": "Méthodologie de collecte, mise à jour avec le RGPH-3, sensibilisation, configuration institutionnelle et défis.",
+    "date": "2026-11-24",
+    "file": "",
+    "file_size": 0,
+    "pages": null,
+    "cover": "",
+    "downloads": 0
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.968Z",
+    "updated_at": "2026-12-02T14:12:51.968Z",
+    "name": "Institut National de la Statistique, des Études Économiques et Démographiques",
+    "acronym": "INSEED",
+    "kind": "etat",
+    "logo": "",
+    "description": "Institut national chargé de la production et de la diffusion des statistiques officielles.",
+    "role": "Abrite l'Unité de gestion du RSU depuis 2019 ; assure la collecte, le traitement, la sécurité et la mise à disposition des données.",
+    "website": "",
+    "order": 0,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.968Z",
+    "updated_at": "2026-12-02T14:12:51.968Z",
+    "name": "Ministère des Finances, du Budget, de l'Économie, du Plan et de la Coopération Internationale",
+    "acronym": "MFBEPCI",
+    "kind": "etat",
+    "logo": "",
+    "description": "Ministère de tutelle de l'INSEED.",
+    "role": "Assure la tutelle institutionnelle du dispositif.",
+    "website": "",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.968Z",
+    "updated_at": "2026-12-02T14:12:51.968Z",
+    "name": "Cellule des Filets Sociaux",
+    "acronym": "CFS",
+    "kind": "programme",
+    "logo": "",
+    "description": "Structure chargée du programme national de filets sociaux.",
+    "role": "Premier ancrage du RSU ; a développé le questionnaire harmonisé et le premier manuel du registre.",
+    "website": "",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.968Z",
+    "updated_at": "2026-12-02T14:12:51.968Z",
+    "name": "Banque mondiale",
+    "acronym": "BM",
+    "kind": "ptf",
+    "logo": "",
+    "description": "Institution financière internationale de développement.",
+    "role": "Appui aux filets sociaux et à la collecte (solution CAPI Survey Solutions), et aux projets PARCA et PRAPS.",
+    "website": "https://www.worldbank.org/fr/country/chad",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.968Z",
+    "updated_at": "2026-12-02T14:12:51.968Z",
+    "name": "Fonds des Nations Unies pour l'enfance",
+    "acronym": "UNICEF",
+    "kind": "onu",
+    "logo": "",
+    "description": "Agence des Nations Unies pour les droits de l'enfant.",
+    "role": "Appui à l'extension du RSU au Kanem, au Barh El Gazal et à N'Djamena (2024-2025).",
+    "website": "https://www.unicef.org/chad/",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.969Z",
+    "updated_at": "2026-12-02T14:12:51.969Z",
+    "name": "Programme Alimentaire Mondial",
+    "acronym": "PAM",
+    "kind": "onu",
+    "logo": "",
+    "description": "Agence des Nations Unies pour l'assistance alimentaire.",
+    "role": "Appui à l'extension du RSU au Kanem, au Barh El Gazal et à N'Djamena (2024-2025).",
+    "website": "https://fr.wfp.org/pays/tchad",
+    "order": 5,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.969Z",
+    "updated_at": "2026-12-02T14:12:51.969Z",
+    "name": "Projet d'Appui aux Réfugiés et aux Communautés d'Accueil",
+    "acronym": "PARCA",
+    "kind": "programme",
+    "logo": "",
+    "description": "Projet appuyant les réfugiés et les communautés hôtes.",
+    "role": "Enrôlement des ménages dans les camps et sites de réfugiés et les localités environnantes.",
+    "website": "",
+    "order": 6,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.969Z",
+    "updated_at": "2026-12-02T14:12:51.969Z",
+    "name": "Projet Régional d'Appui au Pastoralisme au Sahel",
+    "acronym": "PRAPS",
+    "kind": "programme",
+    "logo": "",
+    "description": "Projet régional d'appui aux populations pastorales.",
+    "role": "Extension du RSU dans plusieurs communes.",
+    "website": "",
+    "order": 7,
+    "is_active": true
+  }
+},
+{
+  "model": "partners.partner",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-12-02T14:12:51.969Z",
+    "updated_at": "2026-12-02T14:12:51.969Z",
+    "name": "CNAS",
+    "acronym": "CNAS",
+    "kind": "etat",
+    "logo": "",
+    "description": "Partenaire national de la protection sociale.",
+    "role": "Extension du RSU dans plusieurs communes (2024-2025).",
+    "website": "",
+    "order": 8,
+    "is_active": true
+  }
+},
+{
+  "model": "gallery.album",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.011Z",
+    "updated_at": "2026-12-02T14:12:52.011Z",
+    "title": "Vie des communautés",
+    "slug": "vie-des-communautes",
+    "description": "Images d'illustration à remplacer par les photographies de terrain de l'INSEED.",
+    "date": "2025-06-01",
+    "activity": null,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1781427012209-7667265cf769?auto=format&fit=crop&w=1200&q=80",
+    "is_published": true,
+    "order": 0
+  }
+},
+{
+  "model": "gallery.album",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.012Z",
+    "updated_at": "2026-12-02T14:12:52.012Z",
+    "title": "Paysages et localités",
+    "slug": "paysages-et-localites",
+    "description": "Images d'illustration à remplacer par les photographies de terrain de l'INSEED.",
+    "date": "2025-05-01",
+    "activity": null,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1759217801409-f95619d6c1e2?auto=format&fit=crop&w=1200&q=80",
+    "is_published": true,
+    "order": 1
+  }
+},
+{
+  "model": "gallery.album",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.014Z",
+    "updated_at": "2026-12-02T14:12:52.014Z",
+    "title": "Rencontres et sensibilisation",
+    "slug": "rencontres-et-sensibilisation",
+    "description": "Images d'illustration à remplacer par les photographies de terrain de l'INSEED.",
+    "date": "2025-05-02",
+    "activity": null,
+    "cover": "",
+    "cover_external": "https://images.unsplash.com/photo-1785355805901-36633b1ad494?auto=format&fit=crop&w=1200&q=80",
+    "is_published": true,
+    "order": 2
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.011Z",
+    "updated_at": "2026-12-02T14:12:52.011Z",
+    "album": 1,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1781427012209-7667265cf769?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Femmes portant leurs enfants dans un village",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 0
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.011Z",
+    "updated_at": "2026-12-02T14:12:52.011Z",
+    "album": 1,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1680713660046-67b7350ed679?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Femme portant un seau sur la tête",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 1
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.011Z",
+    "updated_at": "2026-12-02T14:12:52.011Z",
+    "album": 1,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1734255026082-82fdc81991f0?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Étal de tomates sur un marché",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 2
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.012Z",
+    "updated_at": "2026-12-02T14:12:52.012Z",
+    "album": 1,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1772577372038-0946cf7178e9?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Femme âgée portant une bassine",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 3
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.012Z",
+    "updated_at": "2026-12-02T14:12:52.012Z",
+    "album": 1,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1658129850537-ea7517a9682f?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Enfants assis au sol",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 4
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.012Z",
+    "updated_at": "2026-12-02T14:12:52.012Z",
+    "album": 1,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1795075763678-6ab213090695?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Maison en banco au toit de tôle",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 5
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.013Z",
+    "updated_at": "2026-12-02T14:12:52.013Z",
+    "album": 2,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1759217801409-f95619d6c1e2?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Cases au toit de chaume dans un paysage sec",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 0
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.013Z",
+    "updated_at": "2026-12-02T14:12:52.013Z",
+    "album": 2,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1781292428373-414712cb444a?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Zébus près d'un village",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 1
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.013Z",
+    "updated_at": "2026-12-02T14:12:52.013Z",
+    "album": 2,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1676034625780-f662d34ac673?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Paysage du Tchad",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 2
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.013Z",
+    "updated_at": "2026-12-02T14:12:52.013Z",
+    "album": 2,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1781301491051-be3f93924d6d?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Mosquée dans un paysage sahélien",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 3
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.013Z",
+    "updated_at": "2026-12-02T14:12:52.013Z",
+    "album": 2,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1603703182693-51a19941fa59?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Personnes en tenue traditionnelle marchant sur le sable",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 4
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.014Z",
+    "updated_at": "2026-12-02T14:12:52.014Z",
+    "album": 3,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1785355805901-36633b1ad494?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Femmes réunies sous un grand arbre",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 0
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.014Z",
+    "updated_at": "2026-12-02T14:12:52.014Z",
+    "album": 3,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1785355805928-07e2b0d58ff3?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Femmes et enfants réunis en plein air",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 1
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.014Z",
+    "updated_at": "2026-12-02T14:12:52.014Z",
+    "album": 3,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1575486683395-3dd805874474?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Femmes en voile dans la rue",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 2
+  }
+},
+{
+  "model": "gallery.mediaitem",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-12-02T14:12:52.015Z",
+    "updated_at": "2026-12-02T14:12:52.015Z",
+    "album": 3,
+    "kind": "photo",
+    "image": "",
+    "image_external": "https://images.unsplash.com/photo-1728135020024-b617b9f96394?auto=format&fit=crop&w=1600&q=80",
+    "video_url": "",
+    "caption": "Photo d'illustration",
+    "alt": "Groupe d'enfants dans un village",
+    "credit": "Photo d'illustration — Unsplash",
+    "order": 3
+  }
+}
+]

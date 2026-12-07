@@ -1,0 +1,14 @@
+<!-- Visionneuse plein écran. Données : item {src, alt, caption, credit, embed}, position, total, multiple -->
+<div class="flex items-center justify-between px-4 py-3 text-sm text-white/70">
+  <span>{{position}} / {{total}}</span>
+  <button data-act="close" class="rounded-full p-2 text-white hover:bg-white/10" aria-label="Fermer">{{#ic}}X h-6 w-6{{/ic}}</button>
+</div>
+<div class="relative flex flex-1 items-center justify-center px-4 md:px-16">
+  {{#item.embed}}<iframe src="{{item.embed}}" title="{{item.caption}}" class="aspect-video w-full max-w-5xl rounded-lg" allowfullscreen allow="encrypted-media; picture-in-picture"></iframe>{{/item.embed}}
+  {{^item.embed}}<img src="{{item.src}}" alt="{{item.alt}}" class="max-h-[78vh] max-w-full rounded-lg object-contain">{{/item.embed}}
+  {{#multiple}}
+  <button data-act="prev" aria-label="Précédent" class="absolute left-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-6">{{#ic}}ChevronLeft h-6 w-6{{/ic}}</button>
+  <button data-act="next" aria-label="Suivant" class="absolute right-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-6">{{#ic}}ChevronRight h-6 w-6{{/ic}}</button>
+  {{/multiple}}
+</div>
+<div class="px-4 py-5 text-center text-sm text-white/85">{{item.caption}}{{#item.credit}}<span class="ml-2 text-white/50">© {{item.credit}}</span>{{/item.credit}}</div>

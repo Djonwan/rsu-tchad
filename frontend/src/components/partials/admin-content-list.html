@@ -1,0 +1,36 @@
+<!--
+  Liste générique des contenus éditoriaux (actualités, activités, publications).
+  Données : header, actions, tabs (filtres de statut), q, columns (intitulés), rows (title, href, author, cells, status…, updated_at, publicUrl), pager
+-->
+{{> admin-header}}
+<div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+  <div class="flex flex-wrap gap-1 rounded-lg bg-white p-1 shadow-sm">
+    {{#tabs}}<a href="{{href}}" data-keep-scroll class="tab" {{#current}}aria-current="true"{{/current}}>{{label}}</a>{{/tabs}}
+  </div>
+  <form id="list-search" class="relative w-full md:w-72">
+    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">{{#ic}}Search{{/ic}}</span>
+    <input name="q" value="{{q}}" placeholder="Rechercher…" class="field pl-9">
+  </form>
+</div>
+<div class="panel overflow-hidden">
+  {{#rows.length}}
+  <div class="overflow-x-auto">
+    <table class="table-admin">
+      <thead><tr><th>Titre</th>{{#columns}}<th class="{{cls}}">{{label}}</th>{{/columns}}<th>Statut</th><th>Modifié</th><th></th></tr></thead>
+      <tbody>
+        {{#rows}}
+        <tr class="hover:bg-slate-50/70">
+          <td class="max-w-md"><a href="{{href}}" class="font-medium text-nuit hover:text-royal">{{title}}</a>{{#author}}<p class="text-xs text-slate-500">par {{author}}</p>{{/author}}</td>
+          {{#cells}}<td class="text-slate-600 {{cls}}">{{#warn}}<span class="text-brique">{{value}}</span>{{/warn}}{{^warn}}{{value}}{{/warn}}</td>{{/cells}}
+          <td>{{> admin-status}}</td>
+          <td class="whitespace-nowrap text-xs text-slate-500">{{#fmt_datetime}}{{updated_at}}{{/fmt_datetime}}</td>
+          <td class="text-right">{{#publicUrl}}<a href="{{publicUrl}}" target="_blank" rel="noopener" class="text-slate-400 hover:text-royal" title="Voir sur le site">{{#ic}}Eye{{/ic}}</a>{{/publicUrl}}</td>
+        </tr>
+        {{/rows}}
+      </tbody>
+    </table>
+  </div>
+  {{/rows.length}}
+  {{^rows.length}}<div class="p-6">{{> empty}}</div>{{/rows.length}}
+</div>
+{{> pagination}}

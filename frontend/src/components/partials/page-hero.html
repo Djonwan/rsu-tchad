@@ -1,0 +1,12 @@
+<!-- Bannière des pages intérieures. Données : page (title, subtitle, hero_src), crumbs -->
+<section class="relative overflow-hidden bg-nuit">
+  {{#page.hero_src}}{{#img}}{{page.hero_src}}||absolute inset-0 h-full w-full opacity-60|2000|eager|deco{{/img}}{{/page.hero_src}}
+  <div class="hero-shade absolute inset-0" aria-hidden="true"></div>
+  <div class="container-site relative py-16 md:py-24">
+    {{> breadcrumbs}}
+    <h1 class="mt-5 max-w-3xl font-serif text-4xl font-semibold leading-tight text-white md:text-5xl">{{page.title}}</h1>
+    {{#page.subtitle}}<p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{{page.subtitle}}</p>{{/page.subtitle}}
+    {{{heroExtra}}}
+  </div>
+  <div class="absolute bottom-0 left-0 h-1 w-40 bg-soleil" aria-hidden="true"></div>
+</section>

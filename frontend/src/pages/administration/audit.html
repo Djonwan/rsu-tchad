@@ -1,0 +1,22 @@
+<!-- JOURNAL D'AUDIT. Données : header, actions (liste [{value, label, selected}]), logs (id, username, action_label, danger, model, object_repr, created_at, details), pager -->
+{{> admin-header}}
+<select id="filter" class="field mb-4 w-64" aria-label="Filtrer par opération">
+  {{#actionsList}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>{{/actionsList}}
+</select>
+<div class="panel overflow-x-auto">
+  <table class="table-admin">
+    <thead><tr><th>Date</th><th>Utilisateur</th><th>Opération</th><th>Élément</th></tr></thead>
+    <tbody>
+      {{#logs}}
+      <tr class="cursor-pointer hover:bg-slate-50" data-log="{{id}}">
+        <td class="whitespace-nowrap text-xs text-slate-500">{{#fmt_datetime}}{{created_at}}{{/fmt_datetime}}</td>
+        <td class="font-medium text-nuit">{{username}}{{^username}}—{{/username}}</td>
+        <td class="{{#danger}}text-brique{{/danger}}">{{action_label}}</td>
+        <td class="text-slate-600">{{#model}}<span class="text-xs text-slate-400">{{model}} · </span>{{/model}}{{object_repr}}</td>
+      </tr>
+      {{#details}}<tr hidden id="log-{{id}}"><td colspan="4" class="bg-slate-50"><pre class="max-h-64 overflow-auto whitespace-pre-wrap text-xs text-slate-600">{{details}}</pre></td></tr>{{/details}}
+      {{/logs}}
+    </tbody>
+  </table>
+</div>
+{{> pagination}}

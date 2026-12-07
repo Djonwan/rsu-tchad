@@ -1,0 +1,24 @@
+<!-- INDICATEURS CLÉS : tableau. Données : header, actions, rows (id, value, label, source, is_published) -->
+{{> admin-header}}
+{{#rows.length}}
+<div class="panel overflow-x-auto">
+  <table class="table-admin">
+    <thead><tr><th>Valeur</th><th>Libellé</th><th>Source</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+      {{#rows}}
+      <tr>
+        <td class="font-serif text-lg font-semibold text-nuit">{{value}}</td>
+        <td>{{label}}</td>
+        <td class="text-xs text-slate-500">{{source}}</td>
+        <td>{{#is_published}}<span class="badge badge-published">Affiché</span>{{/is_published}}{{^is_published}}<span class="badge badge-draft">Masqué</span>{{/is_published}}</td>
+        <td class="whitespace-nowrap text-right">
+          <button data-edit="{{id}}" class="icon-btn" title="Modifier">{{#ic}}Pencil{{/ic}}</button>
+          <button data-del="{{id}}" class="icon-btn hover:text-brique" title="Supprimer">{{#ic}}Trash2{{/ic}}</button>
+        </td>
+      </tr>
+      {{/rows}}
+    </tbody>
+  </table>
+</div>
+{{/rows.length}}
+{{^rows.length}}{{> empty}}{{/rows.length}}

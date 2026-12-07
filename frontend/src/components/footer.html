@@ -1,0 +1,75 @@
+<!-- Pied de page. Données : s (paramètres du site), socials, year, logoRsu -->
+<footer class="mt-auto bg-[#222f3e] text-white/75">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+    <div>
+      <div class="inline-flex items-center gap-4 rounded-lg bg-white px-4 py-3 shadow-sm">
+        <img src="{{logoRsu}}" alt="Registre Social Unifié du Tchad" class="h-11 w-auto" width="116" height="44">
+        <span class="h-10 w-px bg-slate-300" aria-hidden="true"></span>
+        <img src="{{logoInseed}}" alt="INSEED — Institut National de la Statistique" class="h-11 w-auto" width="60"
+          height="44">
+      </div>
+      <p class="mt-5 max-w-xs text-sm leading-relaxed">Le Registre Social Unifié est l'outil national de référence pour
+        l'identification des ménages pauvres et vulnérables et la coordination des programmes de protection sociale au
+        Tchad.</p>
+      <div class="mt-6 flex gap-3">
+        {{#socials}}
+        <a href="{{href}}" target="_blank" rel="noopener noreferrer" aria-label="{{label}}"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 hover:border-soleil hover:text-soleil">{{#social}}{{key}}{{/social}}</a>
+        {{/socials}}
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Le RSU</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li><a href="/a-propos" class="hover:text-soleil">À propos</a></li>
+        <li><a href="/objectifs" class="hover:text-soleil">Objectifs et méthode</a></li>
+        <li><a href="/activites" class="hover:text-soleil">Activités</a></li>
+        <li><a href="/partenaires" class="hover:text-soleil">Partenaires</a></li>
+        <li><a href="/faq" class="hover:text-soleil">Questions fréquentes</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Ressources</h2>
+      <ul class="mt-5 space-y-3 text-sm">
+        <li><a href="/actualites" class="hover:text-soleil">Actualités</a></li>
+        <li><a href="/publications" class="hover:text-soleil">Publications</a></li>
+        <li><a href="/galerie" class="hover:text-soleil">Médiathèque</a></li>
+        <li><a href="/contact" class="hover:text-soleil">Contact</a></li>
+        {{#s.inseed_website}}<li><a href="{{s.inseed_website}}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 hover:text-soleil">Site de l'INSEED {{#ic}}ExternalLink h-3
+            w-3{{/ic}}</a></li>{{/s.inseed_website}}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Coordonnées</h2>
+      <ul class="mt-5 space-y-4 text-sm">
+        {{#s.address}}<li class="flex gap-3">{{#ic}}MapPin mt-0.5 h-4 w-4 shrink-0
+          text-soleil{{/ic}}<span>{{s.address}}{{#s.po_box}}<br>{{s.po_box}}{{/s.po_box}}</span></li>{{/s.address}}
+        {{#s.toll_free}}<li class="flex gap-3">{{#ic}}Phone mt-0.5 h-4 w-4 shrink-0 text-soleil{{/ic}}<span>Numéro vert
+            : <strong class="text-white">{{s.toll_free}}</strong></span></li>{{/s.toll_free}}
+        {{#s.phone}}<li class="flex gap-3">{{#ic}}Phone mt-0.5 h-4 w-4 shrink-0
+          text-soleil{{/ic}}<span>{{s.phone}}</span></li>{{/s.phone}}
+        {{#s.email}}<li class="flex gap-3">{{#ic}}Mail mt-0.5 h-4 w-4 shrink-0 text-soleil{{/ic}}<a
+            href="mailto:{{s.email}}" class="hover:text-soleil">{{s.email}}</a></li>{{/s.email}}
+        {{#s.opening_hours}}<li class="flex gap-3">{{#ic}}Clock mt-0.5 h-4 w-4 shrink-0
+          text-soleil{{/ic}}<span>{{s.opening_hours}}</span></li>{{/s.opening_hours}}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="container-site flex flex-col gap-3 py-6 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
+      <p>© {{year}} Registre Social Unifié du Tchad - INSEED. Tous droits réservés.</p>
+      <p class="flex flex-wrap gap-x-5 gap-y-1">
+        <a href="/mentions-legales" class="hover:text-white">Mentions légales et données personnelles</a>
+
+        <a href="/administration" class="hover:text-white">Espace réservé</a>
+      </p>
+    </div>
+  </div>
+
+</footer>

@@ -1,0 +1,21 @@
+<!-- CATÉGORIES D'ACTUALITÉS : tableau. Données : header, actions, rows (id, name, count, order) -->
+{{> admin-header}}
+{{#rows.length}}
+<div class="panel overflow-x-auto">
+  <table class="table-admin">
+    <thead><tr><th>Nom</th><th>Articles</th><th>Ordre</th><th></th></tr></thead>
+    <tbody>
+      {{#rows}}
+      <tr>
+        <td class="font-medium text-nuit">{{name}}</td><td>{{count}}</td><td>{{order}}</td>
+        <td class="whitespace-nowrap text-right">
+          <button data-edit="{{id}}" class="icon-btn" title="Modifier">{{#ic}}Pencil{{/ic}}</button>
+          <button data-del="{{id}}" class="icon-btn hover:text-brique" title="Supprimer">{{#ic}}Trash2{{/ic}}</button>
+        </td>
+      </tr>
+      {{/rows}}
+    </tbody>
+  </table>
+</div>
+{{/rows.length}}
+{{^rows.length}}{{> empty}}{{/rows.length}}

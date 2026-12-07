@@ -1,0 +1,13 @@
+<!-- Fil d'Ariane. Données : crumbs = [{label, to}] ; crumbsDark = vrai sur fond clair -->
+<nav aria-label="Fil d'Ariane" class="text-sm {{#crumbsDark}}text-slate-500{{/crumbsDark}}{{^crumbsDark}}text-white/70{{/crumbsDark}}">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    <li><a href="/" class="hover:underline">Accueil</a></li>
+    {{#crumbs}}
+    <li class="flex items-center gap-1.5">
+      <span aria-hidden="true">/</span>
+      {{#to}}<a href="{{to}}" class="hover:underline">{{label}}</a>{{/to}}
+      {{^to}}<span class="{{#crumbsDark}}text-nuit{{/crumbsDark}}{{^crumbsDark}}text-white{{/crumbsDark}}" aria-current="page">{{label}}</span>{{/to}}
+    </li>
+    {{/crumbs}}
+  </ol>
+</nav>

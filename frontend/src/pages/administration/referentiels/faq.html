@@ -1,0 +1,24 @@
+<!-- FAQ : tableau des questions. Données : header, actions, rows (id, question, category, order, is_published) -->
+{{> admin-header}}
+{{#rows.length}}
+<div class="panel overflow-x-auto">
+  <table class="table-admin">
+    <thead><tr><th>Question</th><th>Thème</th><th>Ordre</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+      {{#rows}}
+      <tr>
+        <td class="font-medium text-nuit">{{question}}</td>
+        <td class="text-slate-600">{{category}}</td>
+        <td>{{order}}</td>
+        <td>{{#is_published}}<span class="badge badge-published">Publiée</span>{{/is_published}}{{^is_published}}<span class="badge badge-draft">Brouillon</span>{{/is_published}}</td>
+        <td class="whitespace-nowrap text-right">
+          <button data-edit="{{id}}" class="icon-btn" title="Modifier">{{#ic}}Pencil{{/ic}}</button>
+          <button data-del="{{id}}" class="icon-btn hover:text-brique" title="Supprimer">{{#ic}}Trash2{{/ic}}</button>
+        </td>
+      </tr>
+      {{/rows}}
+    </tbody>
+  </table>
+</div>
+{{/rows.length}}
+{{^rows.length}}{{> empty}}{{/rows.length}}

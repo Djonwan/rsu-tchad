@@ -1,0 +1,17 @@
+<!--
+  LISTE DES ACTIVITÉS
+  Données : page, crumbs, chips (filtres par type), items (activités), pager, emptyTitle
+-->
+{{> page-hero}}
+<section class="py-16">
+  <div class="container-site">
+    <div class="mb-10">{{> chips}}</div>
+    {{#items.length}}
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {{#items}}<div class="reveal" style="transition-delay:{{delay}}ms">{{> activity-card}}</div>{{/items}}
+    </div>
+    {{/items.length}}
+    {{^items.length}}{{> empty}}{{/items.length}}
+    {{> pagination}}
+  </div>
+</section>

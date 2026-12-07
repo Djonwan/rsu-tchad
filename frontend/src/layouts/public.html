@@ -1,0 +1,11 @@
+<!-- Gabarit général du site public : bandeau d'annonce, en-tête, contenu de la page, pied de page -->
+<div id="public-shell" class="flex min-h-screen flex-col">
+  {{#s.announcement}}
+  <div class="bg-soleil text-nuit">
+    <p class="container-site flex items-center justify-center gap-2 py-2 text-center text-sm font-medium">{{#ic}}Megaphone h-4 w-4 shrink-0{{/ic}} {{s.announcement}}</p>
+  </div>
+  {{/s.announcement}}
+  {{{header}}}
+  <main id="contenu" class="flex-1" tabindex="-1"></main>
+  {{{footer}}}
+</div>

@@ -1,0 +1,15 @@
+<!-- Fenêtre « Historique des versions » d'une page. Données : revisions [{id, created_at, edited_by_name, data.title}] -->
+{{#revisions.length}}
+<ul class="divide-y">
+  {{#revisions}}
+  <li class="flex items-center justify-between py-3 text-sm">
+    <span>
+      <span class="font-medium text-nuit">{{#fmt_datetime}}{{created_at}}{{/fmt_datetime}}</span><br>
+      <span class="text-xs text-slate-500">{{edited_by_name}}{{^edited_by_name}}—{{/edited_by_name}} · {{data.title}}</span>
+    </span>
+    <button data-restore="{{id}}" class="btn-outline py-1.5 text-xs">{{#ic}}RotateCcw h-3.5 w-3.5{{/ic}} Restaurer</button>
+  </li>
+  {{/revisions}}
+</ul>
+{{/revisions.length}}
+{{^revisions.length}}<p class="text-sm text-slate-500">Aucune version antérieure.</p>{{/revisions.length}}

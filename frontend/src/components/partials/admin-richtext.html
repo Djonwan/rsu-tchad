@@ -1,0 +1,25 @@
+<!-- Éditeur de texte riche (barre d'outils + zone d'édition). Données : rt = {id, minimal} ; le comportement est dans richtext.ts -->
+<div id="{{rt.id}}" class="overflow-hidden rounded-md border border-slate-300 bg-white focus-within:border-royal focus-within:ring-2 focus-within:ring-royal/20 {{#rt.minimal}}[&_.ProseMirror]:min-h-[120px]{{/rt.minimal}}">
+  <div class="toolbar sticky top-0 z-10 flex flex-wrap items-center gap-0.5 border-b border-slate-200 bg-slate-50 px-2 py-1.5">
+    <button type="button" data-cmd="h2" title="Titre de section" aria-label="Titre de section" class="icon-btn">{{#ic}}Heading2{{/ic}}</button>
+    <button type="button" data-cmd="h3" title="Sous-titre" aria-label="Sous-titre" class="icon-btn">{{#ic}}Heading3{{/ic}}</button>
+    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+    <button type="button" data-cmd="bold" title="Gras" aria-label="Gras" class="icon-btn">{{#ic}}Bold{{/ic}}</button>
+    <button type="button" data-cmd="italic" title="Italique" aria-label="Italique" class="icon-btn">{{#ic}}Italic{{/ic}}</button>
+    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+    <button type="button" data-cmd="ul" title="Liste à puces" aria-label="Liste à puces" class="icon-btn">{{#ic}}List{{/ic}}</button>
+    <button type="button" data-cmd="ol" title="Liste numérotée" aria-label="Liste numérotée" class="icon-btn">{{#ic}}ListOrdered{{/ic}}</button>
+    <button type="button" data-cmd="quote" title="Citation" aria-label="Citation" class="icon-btn">{{#ic}}Quote{{/ic}}</button>
+    <button type="button" data-cmd="hr" title="Séparateur" aria-label="Séparateur" class="icon-btn">{{#ic}}Minus{{/ic}}</button>
+    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+    <button type="button" data-cmd="link" title="Insérer un lien" aria-label="Insérer un lien" class="icon-btn">{{#ic}}Link2{{/ic}}</button>
+    <button type="button" data-cmd="unlink" title="Retirer le lien" aria-label="Retirer le lien" class="icon-btn">{{#ic}}Unlink{{/ic}}</button>
+    <button type="button" data-cmd="image" title="Insérer une image" aria-label="Insérer une image" class="icon-btn">{{#ic}}ImagePlus{{/ic}}</button>
+    <span class="ml-auto flex">
+      <button type="button" data-cmd="undo" title="Annuler" aria-label="Annuler" class="icon-btn">{{#ic}}Undo2{{/ic}}</button>
+      <button type="button" data-cmd="redo" title="Rétablir" aria-label="Rétablir" class="icon-btn">{{#ic}}Redo2{{/ic}}</button>
+    </span>
+    <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+  </div>
+  <div class="max-h-[560px] overflow-y-auto"><div class="area"></div></div>
+</div>

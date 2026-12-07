@@ -1,0 +1,11 @@
+<!-- Formulaire d'une question (fenêtre modale). Données : r (question, answer, category, order, is_published), answer (éditeur riche) -->
+<form class="space-y-4" novalidate>
+  <div><label class="label" for="f-question">Question <span class="text-brique">*</span></label><input class="field" id="f-question" name="question" required value="{{r.question}}"></div>
+  <div><p class="label">Réponse <span class="text-brique">*</span></p>{{#answer}}{{> admin-richtext}}{{/answer}}</div>
+  <div class="grid grid-cols-2 gap-4">
+    <div><label class="label" for="f-category">Thème</label><input class="field" id="f-category" name="category" value="{{r.category}}"></div>
+    <div><label class="label" for="f-order">Ordre d'affichage</label><input type="number" class="field" id="f-order" name="order" value="{{r.order}}"></div>
+  </div>
+  <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_published" {{#r.is_published}}checked{{/r.is_published}} class="rounded text-royal"> Réponse validée — publier sur le site</label>
+  <button class="btn-primary">Enregistrer</button>
+</form>

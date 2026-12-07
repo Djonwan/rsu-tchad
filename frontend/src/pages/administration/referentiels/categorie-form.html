@@ -1,0 +1,7 @@
+<!-- Formulaire d'une catégorie. Données : r (name, description, order) -->
+<form class="space-y-4" novalidate>
+  <div><label class="label" for="f-name">Nom <span class="text-brique">*</span></label><input class="field" id="f-name" name="name" required value="{{r.name}}"></div>
+  <div><label class="label" for="f-description">Description</label><input class="field" id="f-description" name="description" value="{{r.description}}"></div>
+  <div><label class="label" for="f-order">Ordre</label><input type="number" class="field" id="f-order" name="order" value="{{r.order}}"></div>
+  <button class="btn-primary">Enregistrer</button>
+</form>
