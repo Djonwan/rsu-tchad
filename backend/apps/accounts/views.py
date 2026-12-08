@@ -1,4 +1,5 @@
 from django.contrib.auth import authenticate, password_validation
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import AuthenticationFailed, ValidationError
@@ -39,7 +40,10 @@ class UserAdminSerializer(MeSerializer):
         if not self.instance and not pwd:
             raise ValidationError({"password": "Un mot de passe initial est requis."})
         if pwd:
-            password_validation.validate_password(pwd, self.instance)
+            try:
+                password_validation.validate_password(pwd, self.instance)
+            except DjangoValidationError as e:
+                raise ValidationError({"password": list(e.messages)})
         return attrs
 
     def create(self, data):
@@ -118,7 +122,10 @@ class ChangePasswordView(APIView):
         if not user.check_password(request.data.get("current_password", "")):
             raise ValidationError({"current_password": "Mot de passe actuel incorrect."})
         new = request.data.get("new_password", "")
-        password_validation.validate_password(new, user)
+        try:
+            password_validation.validate_password(new, user)
+        except DjangoValidationError as e:
+            raise ValidationError({"new_password": list(e.messages)})
         user.set_password(new)
         user.must_change_password = False
         user.save()

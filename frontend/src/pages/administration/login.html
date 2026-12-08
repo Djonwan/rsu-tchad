@@ -2,30 +2,34 @@
 <div class="grid min-h-screen lg:grid-cols-2">
   <div class="relative hidden flex-col justify-between overflow-hidden bg-nuit p-12 text-white lg:flex">
     <div class="pattern-dots absolute inset-0 opacity-30" aria-hidden="true"></div>
-    <div class="flag-stripe absolute inset-x-0 top-0 h-1" aria-hidden="true"></div>
     <div class="relative flex items-center gap-3">
-      <span class="rounded-lg bg-white p-2"><img src="{{logoRsu}}" alt="RSU" class="h-10"></span>
-      <span class="rounded-lg bg-white p-2"><img src="{{logoInseed}}" alt="INSEED" class="h-10"></span>
+      <span class="rounded-lg bg-white p-2"><img src="{{logoRsu}}" alt="RSU" class="h-20"></span>
+      <span class="rounded-lg bg-white p-2"><img src="{{logoInseed}}" alt="INSEED" class="h-20"></span>
     </div>
     <div class="relative">
       <h1 class="font-serif text-4xl font-semibold leading-tight">Espace d'administration<br>du portail RSU</h1>
-      <p class="mt-4 max-w-md text-white/75">Gestion des actualités, activités, publications, médias et messages du site institutionnel du Registre Social Unifié.</p>
+      <p class="mt-4 max-w-md text-white/75">Gestion des actualités, activités, publications, médias et messages du site
+        institutionnel du Registre Social Unifié.</p>
     </div>
-    <p class="relative flex items-center gap-2 text-sm text-white/60">{{#ic}}ShieldCheck{{/ic}} Accès réservé aux personnes habilitées. Toutes les opérations sont journalisées.</p>
+    <p class="relative flex items-center gap-2 text-sm text-white/60">{{#ic}}ShieldCheck{{/ic}} Accès réservé aux
+      personnes habilitées. Toutes les opérations sont journalisées.</p>
   </div>
 
   <div class="flex items-center justify-center bg-clair p-6">
     <form id="login" class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-card">
-      <div class="flex h-12 w-12 items-center justify-center rounded-full bg-royal-50">{{#ic}}Lock h-5 w-5 text-royal{{/ic}}</div>
+      <div class="flex h-12 w-12 items-center justify-center rounded-full bg-royal-50">{{#ic}}Lock h-5 w-5
+        text-royal{{/ic}}</div>
       <h2 class="mt-5 text-xl font-semibold text-nuit">Connexion</h2>
       <p class="mt-1 text-sm text-slate-500">Identifiez-vous pour accéder au back-office.</p>
       <div class="mt-7 space-y-4">
-        <div><label for="u" class="label">Identifiant ou adresse électronique</label><input id="u" class="field" required autocomplete="username" autofocus></div>
+        <div><label for="u" class="label">Identifiant ou adresse électronique</label><input id="u" class="field"
+            required autocomplete="username" autofocus></div>
         <div>
           <label for="p" class="label">Mot de passe</label>
           <div class="relative">
             <input id="p" type="password" class="field pr-10" required autocomplete="current-password">
-            <button type="button" id="show" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400" aria-label="Afficher le mot de passe">{{#ic}}Eye{{/ic}}</button>
+            <button type="button" id="show" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400"
+              aria-label="Afficher le mot de passe">{{#ic}}Eye{{/ic}}</button>
           </div>
         </div>
       </div>
