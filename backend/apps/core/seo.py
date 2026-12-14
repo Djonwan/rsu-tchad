@@ -12,7 +12,7 @@ from apps.publications.models import Publication
 STATIC_PATHS = [
     ("/", "daily", "1.0"), ("/a-propos", "monthly", "0.8"), ("/objectifs", "monthly", "0.8"),
     ("/activites", "weekly", "0.8"), ("/actualites", "daily", "0.9"), ("/publications", "weekly", "0.8"),
-    ("/partenaires", "monthly", "0.6"), ("/galerie", "weekly", "0.6"), ("/faq", "monthly", "0.6"),
+    ("/partenaires", "monthly", "0.6"), ("/mot-du-directeur", "yearly", "0.6"), ("/galerie", "weekly", "0.6"), ("/faq", "monthly", "0.6"),
     ("/contact", "yearly", "0.5"),
 ]
 

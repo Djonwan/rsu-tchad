@@ -223,3 +223,14 @@
     @apply rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-nuit;
   }
 }
+
+/* Page « Mot du Directeur » : lettrine sur le premier paragraphe */
+.directeur-texte > p:first-of-type::first-letter {
+  float: left;
+  margin: .35rem .6rem 0 0;
+  font-family: "Source Serif 4 Variable", Georgia, serif;
+  font-size: 3.6em;
+  font-weight: 600;
+  line-height: .8;
+  color: #0a3d62;
+}

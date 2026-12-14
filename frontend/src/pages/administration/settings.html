@@ -3,7 +3,7 @@
   <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
     <div>
       <h1 class="text-2xl font-semibold text-nuit">Paramètres du site</h1>
-      <p class="mt-1 text-sm text-slate-500">Coordonnées institutionnelles validées, réseaux sociaux et message officiel</p>
+      <p class="mt-1 text-sm text-slate-500">Coordonnées institutionnelles validées, réseaux sociaux et mot du Directeur</p>
     </div>
     <button id="save" class="btn-primary">Enregistrer</button>
   </div>
@@ -40,14 +40,14 @@
     </section>
 
     <section class="panel xl:col-span-2">
-      <h2 class="panel-title">Message institutionnel (page d'accueil)</h2>
+      <h2 class="panel-title">Mot du Directeur (page « Le RSU › Mot du Directeur »)</h2>
       <div class="panel-body grid gap-6 md:grid-cols-[1fr_260px]">
         <div class="space-y-4">
           <div class="grid gap-4 md:grid-cols-2">
-            <div><label class="label" for="message_author">Auteur</label><input class="field" id="message_author" name="message_author" value="{{s.message_author}}"></div>
+            <div><label class="label" for="message_author">Nom du Directeur</label><input class="field" id="message_author" name="message_author" value="{{s.message_author}}"></div>
             <div><label class="label" for="message_role">Fonction</label><input class="field" id="message_role" name="message_role" value="{{s.message_role}}"></div>
           </div>
-          <div><p class="label">Message</p>{{#msg}}{{> admin-richtext}}{{/msg}}</div>
+          <div><p class="label">Texte du mot du Directeur</p>{{#msg}}{{> admin-richtext}}{{/msg}}</div>
         </div>
         {{#photo}}{{> admin-image}}{{/photo}}
       </div>

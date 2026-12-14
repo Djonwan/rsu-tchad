@@ -15,6 +15,7 @@ export const routes: Route[] = [
   { path: "/actualites/:slug", layout: "public", page: () => import("@/pages/actualites/article") },
   { path: "/publications", layout: "public", page: () => import("@/pages/publications/publications") },
   { path: "/partenaires", layout: "public", page: () => import("@/pages/partenaires/partenaires") },
+  { path: "/mot-du-directeur", layout: "public", page: () => import("@/pages/directeur/directeur") },
   { path: "/galerie", layout: "public", page: () => import("@/pages/galerie/galerie") },
   { path: "/galerie/:slug", layout: "public", page: () => import("@/pages/galerie/album") },
   { path: "/faq", layout: "public", page: () => import("@/pages/faq/faq") },

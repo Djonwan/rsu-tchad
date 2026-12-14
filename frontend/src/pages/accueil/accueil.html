@@ -6,7 +6,8 @@
     figures    : indicateurs clés validés
     featured   : actualité mise en avant ; others : 3 actualités suivantes
     activities : 3 dernières activités ; photo1, photo2 : visuels de la présentation
-    partners   : partenaires affichés ; s : paramètres du site (message institutionnel)
+    partners   : partenaires affichés ; s : paramètres du site
+    (le mot du Directeur a sa propre page : /mot-du-directeur)
 -->
 
 <!-- 1. Bannière -->
@@ -80,25 +81,6 @@
     </div>
   </div>
 </section>
-
-<!-- 4. Message institutionnel -->
-{{#s.message_text}}
-<section class="bg-clair py-20">
-  <div class="container-site">
-    <div class="reveal mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[auto_1fr]">
-      <div class="mx-auto">
-        {{#s.message_photo}}<img src="{{s.message_photo}}" alt="{{s.message_author}}" class="h-40 w-40 rounded-full object-cover shadow-card ring-4 ring-white">{{/s.message_photo}}
-        {{^s.message_photo}}<div class="flex h-40 w-40 items-center justify-center rounded-full bg-white shadow-card ring-4 ring-white">{{#ic}}Quote h-14 w-14 text-soleil{{/ic}}</div>{{/s.message_photo}}
-      </div>
-      <figure>
-        <p class="eyebrow">Message institutionnel</p>
-        <blockquote class="mt-4 font-serif text-xl leading-relaxed text-nuit md:text-2xl [&_p+p]:mt-4">{{{s.message_text}}}</blockquote>
-        <figcaption class="mt-6 text-sm"><span class="font-semibold text-nuit">{{s.message_author}}</span>{{#s.message_role}}<span class="text-slate-500"> — {{s.message_role}}</span>{{/s.message_role}}</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-{{/s.message_text}}
 
 <!-- 5. Étapes du processus -->
 {{#sec.process.length}}

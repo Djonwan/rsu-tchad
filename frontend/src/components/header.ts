@@ -19,6 +19,7 @@ export const NAV: NavItem[] = [
       { to: "/a-propos", label: "À propos du RSU", desc: "Définition, contexte, mission et ancrage institutionnel" },
       { to: "/objectifs", label: "Objectifs et méthode", desc: "Objectifs, principes et approche PMT" },
       { to: "/partenaires", label: "Partenaires", desc: "Institutions et partenaires associés" },
+      { to: "/mot-du-directeur", label: "Mot du Directeur", desc: "Le message et la vision de la direction du RSU" },
     ],
   },
   { to: "/activites", label: "Activités", children: [] },

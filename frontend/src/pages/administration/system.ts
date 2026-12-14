@@ -15,7 +15,7 @@ import profileTpl from "./profile.html?raw";
 /* ------------------------------------------------------------------ Paramètres du site */
 export const settings: Page = async () => {
   const s = await get<SiteSettings>("/admin/settings/", false);
-  const photo = imageInput("photo", s.message_photo, "Photo officielle");
+  const photo = imageInput("photo", s.message_photo, "Photo du Directeur");
   return {
     html: render(settingsTpl, { s, msg: rtSlot("msg", true), photo: photo.view }),
     mount: (root) => {

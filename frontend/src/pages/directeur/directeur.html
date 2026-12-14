@@ -1,0 +1,82 @@
+<!--
+  PAGE « MOT DU DIRECTEUR »
+  Données : page (title, subtitle), crumbs, hasText, text (HTML), author, role, photo, initials, emptyTitle, emptyText
+  Contenu modifiable dans Administration › Paramètres › Mot du Directeur.
+-->
+{{> page-hero}}
+
+<section class="relative overflow-hidden py-16 md:py-24">
+  <!-- Motif décoratif discret -->
+  <div class="pattern-dots pointer-events-none absolute -right-24 top-10 hidden h-72 w-72 opacity-40 lg:block" aria-hidden="true"></div>
+
+  <div class="container-site relative">
+    {{#hasText}}
+    <div class="grid gap-12 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16 xl:gap-20">
+
+      <!-- Portrait -->
+      <aside class="reveal mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:mx-0">
+        <div class="lg:sticky lg:top-28">
+          <div class="relative">
+            <div class="absolute -bottom-3 -right-3 h-full w-full rounded-2xl bg-soleil sm:-bottom-4 sm:-right-4" aria-hidden="true"></div>
+            <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-nuit shadow-card">
+              {{#photo}}<img src="{{photo}}" alt="Portrait de {{author}}" class="h-full w-full object-cover" loading="eager" decoding="async">{{/photo}}
+              {{^photo}}
+              <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-nuit to-royal-700">
+                <span class="font-serif text-7xl font-semibold tracking-wide text-white/90">{{initials}}</span>
+              </div>
+              {{/photo}}
+            </div>
+          </div>
+          <div class="mt-8 text-center lg:text-left">
+            {{#author}}<p class="font-serif text-2xl font-semibold text-nuit">{{author}}</p>{{/author}}
+            {{#role}}<p class="mt-1 text-sm leading-relaxed text-slate-600">{{role}}</p>{{/role}}
+            <div class="flag-stripe mx-auto mt-5 h-1 w-20 rounded-full lg:mx-0" aria-hidden="true"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Message -->
+      <article class="reveal min-w-0" style="transition-delay:100ms">
+        <p class="eyebrow">Le mot du Directeur</p>
+        <div class="mt-4 text-soleil" aria-hidden="true">{{#ic}}Quote h-12 w-12 md:h-14 md:w-14{{/ic}}</div>
+        <div class="directeur-texte rich mt-4 text-[17px] leading-[1.85] text-slate-700 md:text-lg">{{{text}}}</div>
+
+        <!-- Signature -->
+        <footer class="mt-12 flex items-center gap-4 border-t border-slate-200 pt-8">
+          <span class="h-12 w-1 shrink-0 rounded-full bg-soleil" aria-hidden="true"></span>
+          <div>
+            {{#author}}<p class="font-serif text-xl italic text-nuit">{{author}}</p>{{/author}}
+            {{#role}}<p class="text-sm text-slate-500">{{role}}</p>{{/role}}
+          </div>
+        </footer>
+      </article>
+    </div>
+    {{/hasText}}
+
+    {{^hasText}}
+    <div class="mx-auto max-w-2xl">{{> empty}}</div>
+    {{/hasText}}
+  </div>
+</section>
+
+<!-- Pour aller plus loin -->
+<section class="bg-clair py-16 md:py-20">
+  <div class="container-site">
+    <p class="eyebrow">Pour aller plus loin</p>
+    <h2 class="h-section mt-3">Découvrir le Registre Social Unifié</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <a href="/a-propos" class="reveal card group flex items-start gap-4 p-6 transition hover:-translate-y-0.5">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-50 text-royal">{{#ic}}Compass h-5 w-5{{/ic}}</span>
+        <span><span class="block font-semibold text-nuit group-hover:text-royal">À propos du RSU</span><span class="mt-1 block text-sm text-slate-500">Définition, mission et ancrage institutionnel</span></span>
+      </a>
+      <a href="/objectifs" class="reveal card group flex items-start gap-4 p-6 transition hover:-translate-y-0.5" style="transition-delay:80ms">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-50 text-royal">{{#ic}}Target h-5 w-5{{/ic}}</span>
+        <span><span class="block font-semibold text-nuit group-hover:text-royal">Objectifs et méthode</span><span class="mt-1 block text-sm text-slate-500">Objectifs, principes et approche PMT</span></span>
+      </a>
+      <a href="/contact" class="reveal card group flex items-start gap-4 p-6 transition hover:-translate-y-0.5 sm:col-span-2 lg:col-span-1" style="transition-delay:160ms">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-royal-50 text-royal">{{#ic}}Mail h-5 w-5{{/ic}}</span>
+        <span><span class="block font-semibold text-nuit group-hover:text-royal">Nous contacter</span><span class="mt-1 block text-sm text-slate-500">L'Unité de gestion du RSU vous répond</span></span>
+      </a>
+    </div>
+  </div>
+</section>
